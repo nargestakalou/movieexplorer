@@ -1,0 +1,107 @@
+
+
+/* سلکتور قوی‌تر */
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-brand:hover {
+  transform: none !important;
+}
+
+
+
+.bg-nav{
+    background-color: #1a1628;
+}
+.text-nav{
+    color: #c4b5fd ;
+}
+.navbar-brand:hover{
+    color: unset;
+}
+.navbar-nav a{
+    all: unset;
+    color:#b9b2d6 ;
+    font-size: 16px;
+    padding: 10px 20px;
+    transition: .5s all ;
+    border-bottom: 1px solid transparent;
+    cursor: pointer;
+
+}
+.navbar-nav a:hover,.navbar-nav a:active{
+    border-bottom: 1px solid #8b5cf6;
+    transform: none;
+    color: #f1eefc;
+}
+.bg-search{
+    background-color: #1e1a2e;
+    color: #b9b2d6;
+    border: none;
+
+}
+.form-control{
+    background-color: #1e1a2e !important;
+    border: none;
+    color: #b9b2d6 !important;
+    box-shadow: 0px 0px 4px #8b5cf645;
+    padding: 8px 0;
+    border-radius: 15px;
+    padding-right: 60px;
+    cursor: pointer;
+    transition: all .4s;
+}
+input::placeholder{
+    color: #b9b2d6 !important;
+    
+}
+.form-control:hover, .form-control:focus{
+    box-shadow: none;
+        box-shadow: 0px 0px 4px #8a5cf645;
+
+
+}
+.position{
+    position: relative;
+    
+}
+.icon-search{
+    position: absolute;
+right: 20px;
+top: 5px;
+}
+
+
+.nav-bell{
+        color: #c4b5fd !;
+
+    display: none;
+}
+.container-fluid{
+    padding-left: 30px;
+}
+/* media */
+
+
+@media screen and (max-width:768px) {
+    .show{
+        display:none !important;
+    }
+    .navbar-nav{
+        display: none;
+    }
+    .nav-bell{
+        display:block !important;
+    }
+    .container-fluid{
+        padding-right: 0;
+        padding-left: 18px;
+    }
+    
+}
+@media screen and (min-width:768px) and (max-width:992px) {
+    .navbar-nav{
+        display: block;
+    }
+    .show{
+        display: none !important;
+    }
+}

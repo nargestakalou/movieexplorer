@@ -1,20 +1,21 @@
-import Container from 'react-bootstrap/esm/Container'
-import HomeNavbar from '../../components/navbar/Navbar'
-import SearchBox from '../../components/searchBox/SearchBox'
-import './Home.css'
+import Container from "react-bootstrap/esm/Container";
+import HomeNavbar from "../../components/navbar/Navbar";
+import SearchBox from "../../components/searchBox/SearchBox";
+import "./Home.css";
+import ButtonsBottom from "../../components/buttonsbottom/ButtonsBottom";
+import GenreButtons from '../../components/genreButtons/GenreButtons'
+function Home() {
+  return (
+    <>
+      <HomeNavbar />
+      <Container className="px-3">
+        <SearchBox />
+        <GenreButtons/>
 
-
-
-function Home(){
-    return(
-        <>
-        <HomeNavbar/>
-        <Container className='px-3'>
-         <SearchBox/>
-
-        </Container>
-        </>
-    )
+        <ButtonsBottom />
+      </Container>
+    </>
+  );
 }
 
-export default Home
+export default Home;

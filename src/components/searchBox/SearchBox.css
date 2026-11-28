@@ -1,0 +1,37 @@
+
+.container-search{
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+.searchBox{
+    all: unset;
+    background-color: #252135;
+    color: #b9b2d6;
+    direction: rtl;
+    padding: 15px 0;
+    display: block;
+    width: 100%;
+    border-radius: 15px;
+    padding-right: 60px;
+    cursor: pointer;
+    transition: all .4s;
+    font-size: 16px;
+    box-shadow: none;
+
+}
+
+.icon-search-box{
+    position: absolute;
+    right: 20px;
+    color: #b9b2d6;
+}
+
+
+@media screen and (min-width:992px) {
+    .container-search{
+        display: none;
+    }
+}

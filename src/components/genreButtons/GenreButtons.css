@@ -3,7 +3,7 @@
     color: #b9b2d6;
     display: flex;
     align-items: center;
-    justify-content: end;
+    justify-content: start;
     cursor: pointer;
     transition: all .5s ;
 }

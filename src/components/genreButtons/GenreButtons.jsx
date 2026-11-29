@@ -7,19 +7,19 @@ function GenreButtons(){
     const itemsGenre=[
         {
             id:1,
-            title:'درام'
+            title:'همه'
         },
           {
             id:2,
-            title:'اکشن'
+            title:'کمدی'
         },
           {
             id:3,
-            title:'کمدی'
+            title:'درام'
         },
          {
             id:4,
-            title:'همه'
+            title:'اکشن'
         },
 
     ]

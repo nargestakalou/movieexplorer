@@ -1,0 +1,25 @@
+.containerFeaturedFilm {
+margin-top: 25px;
+}
+ .card{
+    background-color: #4c2f9e !important;
+    border-radius: 20px;
+    height: 140px;
+    cursor: pointer;
+    transition: all .5s;
+}
+.card-title{
+    color: #f1eefc;
+font-size: 26px;
+    position: absolute;
+    bottom: 30px;
+    right: 20px;
+}
+.card-text{
+    color: #cfc8ea;
+    font-size: 14px;
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+
+}

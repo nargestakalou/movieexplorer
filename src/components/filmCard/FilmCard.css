@@ -1,0 +1,42 @@
+
+.filmCard {
+    all: unset;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 20px !important;
+    display: flex;
+    flex-direction: column;
+    background-color: #1a1628 !important;
+    border: 3px solid transparent !important;
+    cursor: pointer;
+    transition: all .5s;
+    
+
+}
+.filmCard:hover{
+    border: 3px solid #c4b5fd !important;
+}
+
+.img-top-film{
+    border-radius: 20px;
+    width: 100%;
+
+}
+.body-film-card{
+    padding: 10px 5px;
+}
+.title-film-card{
+    color: #f1eefc;
+    font-size: 16px;
+    padding-top: 4px;
+
+}
+.text-film-card{
+    color: #cfc8ea;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    font-size: 14px;
+    margin: 0;
+    padding-bottom: 0;
+}

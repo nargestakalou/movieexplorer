@@ -3,7 +3,7 @@ import './GenreItems.css'
 function GenreItems(props){
     return(
         <button>
-            <span>{props.title}</span>
+            <span className={props.isFilmPage?'font':''}>{props.title}</span>
         </button>
 
     )

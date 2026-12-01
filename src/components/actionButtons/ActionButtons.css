@@ -1,0 +1,10 @@
+.action-btn{
+    color:#cfc8ea ;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 15px;
+}
+.fav{
+    background-color: #7c5ce0;
+}

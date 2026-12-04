@@ -29,8 +29,9 @@ function Home() {
           <FilmCard/>
           </Col>
         </Row>
-        <ButtonsBottom />
       </Container>
+              <ButtonsBottom />
+
     </>
   );
 }

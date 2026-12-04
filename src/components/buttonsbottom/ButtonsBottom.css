@@ -1,36 +1,27 @@
-.boxContainer{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background-color: #2c2640;
-    margin: 10px 40px;
+.containerButtons {
+  color: #b9b2d6;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+text-align: center;
+  position: fixed;
+  background-color: #2c2640;
+  border-top: 2px solid #2c2640;
 
+  bottom: 0;
+  padding: 0px 20px;
 }
-.containerButtons{
-    color: #b9b2d6;
-    display: flex;
-    justify-content: center;
-    position: fixed;
-        background-color: #2c2640;
-        border-top: 2px solid #2c2640;
-
-    bottom: 0;
-    width: 100%;
-
+.containerButtons button {
+  all: unset;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  padding: 12px 0;
 }
-.containerButtons button{
-    all: unset;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    font-size: 16px;
-    padding: 12px 70px;
-}
-@media screen and (min-width:768px) {
-    .boxContainer{
-        display: none;
-
-    }
+@media screen and (min-width: 768px) {
+  .containerButtons {
+    display: none;
+  }
 }

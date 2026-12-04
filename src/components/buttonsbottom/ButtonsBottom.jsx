@@ -29,7 +29,6 @@ function ButtonsBottom() {
 
   return (
     
-    <div className="boxContainer">
             <div className="containerButtons">
        {buttonItems.map(item=>(
         <ButtonsItem key={item.id}  {...item}/>
@@ -37,7 +36,7 @@ function ButtonsBottom() {
         
       </div>
 
-    </div>
+    
     
   );
 }

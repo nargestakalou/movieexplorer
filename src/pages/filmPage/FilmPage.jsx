@@ -7,11 +7,13 @@ import FilmDetails from '../../components/filmdetails/FilmDetails'
 
 function FilmPage(){
     return(
+        <>
         <Container>
             <Navbar/>
         <FilmDetails/>
-        <ButtonsBottom/>
-        </Container>
+        </Container>    
+            <ButtonsBottom/>
+</>
     )
 }
 

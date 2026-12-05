@@ -12,7 +12,7 @@ function Home() {
   return (
     <>
       <HomeNavbar />
-      <Container className="px-3">
+      <Container className="p-25" fluid >
         <SearchBox />
         <GenreButtons />
         <FeaturedFilmCard />

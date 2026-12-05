@@ -1,0 +1,46 @@
+.container-film-list-item{
+    display: flex;
+    background-color:#2c2640 ;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    border-radius: 20px;
+    padding: 20px 20px;
+    cursor: pointer;
+    transition: all .5s;
+}
+.right-details img{
+    max-width: 200px;
+    height: auto;
+
+object-fit: cover;
+border-radius: 20px;
+
+
+}
+.right-details{
+    display: flex;
+    align-items: center;
+}
+.color-name{
+    color: #f1eefc;
+}
+.info-film{
+    padding-right: 26px;
+    font-size: 18px;
+}
+.color-date{
+    color: #9b94b5;
+    font-size: 16px;
+}
+.color-date span{
+    padding-left: 5px;
+}
+.color-icon{
+    color: #9b94b5;
+}
+@media screen and (min-width:768px) {
+    .container-film-list-item{
+        display: none;
+    }
+}

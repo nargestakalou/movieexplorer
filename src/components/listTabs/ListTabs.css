@@ -1,11 +1,11 @@
 
-.fav-buttons button{
+.list-buttons button{
     all: unset;
 }
 
 
 
-.fav-buttons{
+.list-buttons{
     margin-top: 20px;
     margin-right: 0;
     color:#cfc8ea ;
@@ -18,10 +18,10 @@
     transition: all .5s;
     
 }
-.fav-buttons button{
+.list-buttons button{
     padding: 10px 27px;
 }
-.fav-buttons button:hover{
+.list-buttons button:hover{
     border-radius: 20px;
     background-color:#7c5ce0 ;
 }

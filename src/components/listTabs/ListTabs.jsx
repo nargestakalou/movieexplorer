@@ -1,11 +1,11 @@
-import './FavoriteButtons.css'
+import './ListTabs.css'
 import Button from 'react-bootstrap/Button';
 import ButtonGroup from 'react-bootstrap/ButtonGroup';
 
-function FavoriteButtons(){
+function ListTabs(){
     return(
         <>
-        <ButtonGroup className='fav-buttons' >
+        <ButtonGroup className='list-buttons' >
         <Button>علافه مندی ها</Button>
         <Button>تماشای بعدا</Button>
       </ButtonGroup>
@@ -15,4 +15,4 @@ function FavoriteButtons(){
 }
 
 
-export default FavoriteButtons
+export default ListTabs

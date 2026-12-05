@@ -1,6 +1,6 @@
 import Container from "react-bootstrap/esm/Container";
 import Navbar from "../../components/navbar/Navbar";
-import "./FavoriteFilms.css";
+import "./MyList.css";
 import ButtonsBottom from "../../components/buttonsbottom/ButtonsBottom";
 import FavoriteButtons from "../../components/favoriteButtons/FavoriteButtons";
 import FilmListItem from "../../components/filmListItem/FilmListItem";
@@ -8,7 +8,7 @@ import FilmCard from "../../components/filmCard/FilmCard";
 import Row from "react-bootstrap/esm/Row";
 import Col from "react-bootstrap/esm/Col";
 
-function FavoriteFilms() {
+function MyList() {
   return (
     <>
       <Navbar />
@@ -31,4 +31,4 @@ function FavoriteFilms() {
   );
 }
 
-export default FavoriteFilms;
+export default MyList;

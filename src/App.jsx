@@ -12,7 +12,7 @@ function App() {
       <Routes>
         < Route path='/' element={<Home/>}/>
         <Route path='/film' element={<FilmPage/>}  />
-        <Route path='/favoriteFilms' element={<FavoriteFilms/>}  />
+        <Route path='/favoritefilms' element={<FavoriteFilms/>}  />
         <Route path='/watchList' element={<WatchList/>}  />
       </Routes>
     </HashRouter>

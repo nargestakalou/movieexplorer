@@ -1,0 +1,17 @@
+.recent-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 2px solid #2c2640 ;
+    cursor: pointer;
+    transition: all .5s;
+
+}
+.recent-item .icon-color{
+    color: #9b94b5;
+}
+.recent-item .title-item{
+    padding-right: 8px;
+    color:#f1eefc ;
+}

@@ -3,7 +3,7 @@ import ReacentSearches from "../recentSearches/RecentSearches";
 import SearchBox from "../searchBox/SearchBox";
 import "./ModalSearch.css";
 import Modal from "react-bootstrap/esm/Modal";
-import Container from "react-bootstrap/esm/Container";
+import {Container,Row,Col} from "react-bootstrap/esm";
 import SearchResults from "../searchResults/SearchResults";
 
 function ModalSearch(props) {
@@ -24,7 +24,16 @@ function ModalSearch(props) {
           <button onClick={props.closeModal} >لغو</button>
         </div>
         {closeRecent === false ? <ReacentSearches /> : undefined}
+      <Row className="row-cols-lg-2 row-cols-xl-3">
+        <Col>
         <SearchResults/>
+        </Col>
+        <Col>
+        <SearchResults/>
+        </Col><Col>
+        <SearchResults/>
+        </Col>
+      </Row>
       </Container>
     </Modal>
   );

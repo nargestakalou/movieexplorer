@@ -1,0 +1,42 @@
+.search-modal .modal-content{
+    height: 100vh;
+    width: 100vw;
+    background-color: #1d1b22;
+    padding: 20px ;
+    
+}
+.modal{
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+.modal-dialog{
+        width: 100% ;
+        margin: 0;
+
+}
+
+.search-nav{
+    display: flex;
+    justify-content: stretch;
+    
+}
+.search-nav button{
+    all: unset;
+    background-color: #1d1b22 !important;
+    color: #b9b2d6;
+    padding-right: 20px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all .5s;
+}
+
+@media screen and (max-width:992px) {
+    .search-modal{
+        display: none !important;
+    }
+    .modal-backdrop{
+        display: none !important;
+    }
+    
+}

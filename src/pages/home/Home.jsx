@@ -8,12 +8,17 @@ import ButtonsBottom from "../../components/buttonsbottom/ButtonsBottom";
 import GenreButtons from "../../components/genreButtons/GenreButtons";
 import FeaturedFilmCard from "../../components/featuredFilmCard/FeaturedFilmCard";
 import FilmCard from "../../components/filmCard/FilmCard";
+import { useState } from "react";
+import ModalSearch from "../../components/modalSearch/ModalSearch";
 function Home() {
+  const[showModal,setShowModal]=useState(false)
+  const openHandler=()=>setShowModal(true)
+  const closeHandler=()=>setShowModal(false)
   return (
     <>
-      <HomeNavbar />
+      <HomeNavbar openHandler={openHandler} />
       <Container className="p-25" fluid >
-        <SearchBox />
+        <SearchBox isHomePage />
         <GenreButtons />
         <FeaturedFilmCard />
         <h4 className="sectionTitle mb-3">محبوب ترین ها</h4>
@@ -29,6 +34,8 @@ function Home() {
           <FilmCard/>
           </Col>
         </Row>
+                <ModalSearch showModal={showModal} closeModal={closeHandler} />
+
       </Container>
               <ButtonsBottom />
 

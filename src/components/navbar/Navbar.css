@@ -82,7 +82,7 @@ top: 5px;
 
 
 @media screen and (max-width:768px) {
-    .show{
+    .showNav{
         display:none !important;
     }
     .navbar-nav{
@@ -101,7 +101,7 @@ top: 5px;
     .navbar-nav{
         display: block;
     }
-    .show{
+    .showNav{
         display: none !important;
     }
 }

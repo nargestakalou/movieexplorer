@@ -9,7 +9,7 @@ import { IoIosSearch } from "react-icons/io";
 import { GoBell } from "react-icons/go";
 
 
-function HomeNavbar(){
+function HomeNavbar(props){
     return(
         <>
          <Navbar expand="md" className='bg-nav text-nav' style={{direction:'rtl',paddingBottom:'10px'}}>
@@ -31,7 +31,7 @@ function HomeNavbar(){
            <NavLink to={'/favoriteFilms'} >علاقه مندی ها</NavLink>
            <NavLink to={'/watchList'}>تماشای بعدا</NavLink>
           </Nav>
-          <Form className="d-flex bg-search position show">
+          <Form className="d-flex bg-search position showNav" onClick={props.openHandler}>
             <IoIosSearch size={'30'}  className='icon-search'/>
             <Form.Control
               type="search"

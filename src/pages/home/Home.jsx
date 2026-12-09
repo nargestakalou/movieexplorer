@@ -10,35 +10,40 @@ import FeaturedFilmCard from "../../components/featuredFilmCard/FeaturedFilmCard
 import FilmCard from "../../components/filmCard/FilmCard";
 import { useState } from "react";
 import ModalSearch from "../../components/modalSearch/ModalSearch";
+import { useNavigate } from "react-router-dom";
 function Home() {
-  const[showModal,setShowModal]=useState(false)
-  const openHandler=()=>setShowModal(true)
-  const closeHandler=()=>setShowModal(false)
+  const [showModal, setShowModal] = useState(false);
+  const navigation=useNavigate('/')
+  const openHandler = () =>  setShowModal(true);
+  const closeHandler = () => setShowModal(false);
+  const openPageHandler=()=>navigation('/searchPage')
+  
   return (
     <>
       <HomeNavbar openHandler={openHandler} />
-      <Container className="p-25" fluid >
-        <SearchBox isHomePage />
+      <Container className="p-25 home-page" fluid>
+        <SearchBox openPage={openPageHandler} isHomePage />
         <GenreButtons />
         <FeaturedFilmCard />
         <h4 className="sectionTitle mb-3">محبوب ترین ها</h4>
         <Row className="row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 gy-4  gx-3">
-          <Col  >
-          <FilmCard/>
+          <Col>
+            <FilmCard />
           </Col>
           <Col>
-          <FilmCard/>
-          </Col><Col>
-          <FilmCard/>
-          </Col><Col>
-          <FilmCard/>
+            <FilmCard />
+          </Col>
+          <Col>
+            <FilmCard />
+          </Col>
+          <Col>
+            <FilmCard />
           </Col>
         </Row>
-                <ModalSearch showModal={showModal} closeModal={closeHandler} />
-
+        <ModalSearch showModal={showModal} closeModal={closeHandler} />
+        
       </Container>
-              <ButtonsBottom />
-
+      <ButtonsBottom />
     </>
   );
 }

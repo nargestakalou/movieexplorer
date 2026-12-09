@@ -4,7 +4,7 @@ import { IoIosSearch } from "react-icons/io";
 function SearchBox(props) {
   return (
     <>
-     <div className={props.isHomePage?'container-search dp-none':'container-search'}>
+     <div className={props.isHomePage?'container-search dp-none':'container-search'}  onClick={props.openPage} >
          <span className="icon-search-box">
         {" "}
         <IoIosSearch size={"30"} />

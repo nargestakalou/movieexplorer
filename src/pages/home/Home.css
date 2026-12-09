@@ -9,3 +9,6 @@ body{
 .p-25{
     padding:0 25px;
 }
+.home-page{
+    animation: slideDown .6s ease-out;
+}

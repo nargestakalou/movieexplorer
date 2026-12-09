@@ -18,7 +18,7 @@ function ModalSearch(props) {
   };
   return (
     <Modal show={props.showModal} className="search-modal">
-      <Container>
+      <Container fluid className="p-25">
         <div className="search-nav">
           <SearchBox searchValue={searchValue} closeHandler={searchHandler} />
           <button onClick={props.closeModal} >لغو</button>

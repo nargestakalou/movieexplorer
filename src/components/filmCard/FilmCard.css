@@ -10,7 +10,7 @@
     border: 3px solid transparent !important;
     cursor: pointer;
     transition: all .5s;
-    
+    height: 100%;
 
 }
 .filmCard:hover{

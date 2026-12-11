@@ -8,10 +8,11 @@ import ButtonsBottom from "../../components/buttonsbottom/ButtonsBottom";
 import GenreButtons from "../../components/genreButtons/GenreButtons";
 import FeaturedFilmCard from "../../components/featuredFilmCard/FeaturedFilmCard";
 import FilmCard from "../../components/filmCard/FilmCard";
-import {  useState } from "react";
+import {  useEffect, useState } from "react";
 import ModalSearch from "../../components/modalSearch/ModalSearch";
 import { useNavigate } from "react-router-dom";
 import ReactPaginate from 'react-paginate';
+import api from "../../api/api";
 
 function Home() {
   const [showModal, setShowModal] = useState(false);
@@ -20,6 +21,27 @@ function Home() {
   const closeHandler = () => setShowModal(false);
   const openPageHandler=()=>navigation('/searchPage')
   const  Paginate=ReactPaginate.default || ReactPaginate
+  const[popularMovies,setPopularMovies]=useState([])
+
+useEffect(()=>{
+  giveMoviesHandler(1)
+},[])
+
+
+const numberPageHandler=(number)=>{
+  let numberPage = number.selected + 1
+  giveMoviesHandler(numberPage)
+}
+
+const giveMoviesHandler= async(numberPage)=>{
+const respon =await api.get(`/movie/popular?page=${numberPage}`)
+const resultsMovie=respon.data.results
+console.log(resultsMovie);
+
+setPopularMovies(resultsMovie)
+
+}
+
 
 
   return (
@@ -31,18 +53,14 @@ function Home() {
         <FeaturedFilmCard />
         <h4 className="sectionTitle mb-3">محبوب ترین ها</h4>
         <Row className="row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 gy-4  gx-3">
-          <Col>
-            <FilmCard />
-          </Col>
-          <Col>
-            <FilmCard />
-          </Col>
-          <Col>
-            <FilmCard />
-          </Col>
-          <Col>
-            <FilmCard />
-          </Col>
+        
+          {popularMovies.map(movie=>(
+            <Col key={movie.id} >
+            <FilmCard {...movie} />
+            </Col>
+          ))}
+
+
         </Row>
         <ModalSearch showModal={showModal} closeModal={closeHandler} />
        
@@ -64,6 +82,7 @@ function Home() {
        pageLinkClassName='page-link'
        disabledLinkClassName='disabled'
        activeLinkClassName='active'
+       onPageChange={numberPageHandler}
 
        />
       

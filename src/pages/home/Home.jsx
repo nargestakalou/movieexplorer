@@ -8,16 +8,20 @@ import ButtonsBottom from "../../components/buttonsbottom/ButtonsBottom";
 import GenreButtons from "../../components/genreButtons/GenreButtons";
 import FeaturedFilmCard from "../../components/featuredFilmCard/FeaturedFilmCard";
 import FilmCard from "../../components/filmCard/FilmCard";
-import { useState } from "react";
+import {  useState } from "react";
 import ModalSearch from "../../components/modalSearch/ModalSearch";
 import { useNavigate } from "react-router-dom";
+import ReactPaginate from 'react-paginate';
+
 function Home() {
   const [showModal, setShowModal] = useState(false);
-  const navigation=useNavigate('/')
+  const navigation=useNavigate()
   const openHandler = () =>  setShowModal(true);
   const closeHandler = () => setShowModal(false);
   const openPageHandler=()=>navigation('/searchPage')
-  
+  const  Paginate=ReactPaginate.default || ReactPaginate
+
+
   return (
     <>
       <HomeNavbar openHandler={openHandler} />
@@ -41,7 +45,28 @@ function Home() {
           </Col>
         </Row>
         <ModalSearch showModal={showModal} closeModal={closeHandler} />
-        
+       
+       
+       
+       <Paginate
+       nextLabel='next >'
+       previousLabel='< previous '
+       breakLabel='...'
+       pageCount={20}
+       className='pagination justify-content-center '
+       pageClassName='page-item'
+       previousClassName='page-item'
+       nextClassName='page-item'
+       breakClassName='page-item'
+       nextLinkClassName='page-link'
+       previousLinkClassName='page-link'
+       breakLinkClassName='page-link'
+       pageLinkClassName='page-link'
+       disabledLinkClassName='disabled'
+       activeLinkClassName='active'
+
+       />
+      
       </Container>
       <ButtonsBottom />
     </>

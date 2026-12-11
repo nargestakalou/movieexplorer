@@ -1,14 +1,44 @@
-body{
-    background-color: #1d1b22;
+body {
+  background-color: #1d1b22;
 }
-.sectionTitle{
-    color:#c4b5fd ;
-    padding-top: 25px;
+.sectionTitle {
+  color: #c4b5fd;
+  padding-top: 25px;
 }
 
-.p-25{
-    padding:0 25px;
+.p-25 {
+  padding: 0 25px;
 }
-.home-page{
-    animation: slideDown .6s ease-out;
+.home-page {
+  animation: slideDown 0.6s ease-out;
+}
+.pagination {
+  direction: ltr;
+  padding: 3px 5px;
+  margin: 25px 0 100px 0;
+}
+.page-link {
+    cursor: pointer;
+    transition: all .5s ;
+}
+.page-link:hover{
+    color: #7c5ce0;
+}
+.page-link:focus{
+    box-shadow: none;
+}
+.page-link {
+  border: none;
+  padding: 10px;
+  font-size: 18px;
+  color: #b9b2d6;
+
+  background-color: #1a1628 !important;
+}
+.disabled{
+    color: #97969b !important;
+}
+.active{
+    color: #7c5ce0 !important;
+    border-bottom:2px solid #7c5ce0 !important;
 }

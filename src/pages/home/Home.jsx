@@ -70,7 +70,7 @@ setPopularMovies(resultsMovie)
        nextLabel='next >'
        previousLabel='< previous '
        breakLabel='...'
-       pageCount={20}
+       pageCount={100}
        className='pagination justify-content-center '
        pageClassName='page-item'
        previousClassName='page-item'

@@ -9,7 +9,6 @@ function FeaturedFilmCard(props){
 const selectedGenres=allGenres.filter(genre=>
    ( props.todayFilm.genre_ids.includes(genre.id))
 )
-console.log(selectedGenres);
 
 
     return(

@@ -1,19 +1,29 @@
+import imageLink from '../../constants/image';
 import './FeaturedFilmCard.css'
 import Card from 'react-bootstrap/Card';
+import genres from '../../constants/genres';
 
+function FeaturedFilmCard(props){
+    const allGenres=genres
 
-function FeaturedFilmCard(){
+const selectedGenres=allGenres.filter(genre=>
+   ( props.todayFilm.genre_ids.includes(genre.id))
+)
+console.log(selectedGenres);
 
 
     return(
         <div className="containerFeaturedFilm">
         <Card>
-             <Card.Img src="holder.js/100px270" alt=" " />
+             <Card.Img src={`${imageLink}w1280/${props.todayFilm.backdrop_path}`} alt=" " />
       <Card.ImgOverlay>
-        <Card.Title>فیلم ویژه روز</Card.Title>
+        <Card.Title>{props.todayFilm.title} </Card.Title>
         <Card.Text>
-            <span>امتیاز  8/4   . </span>
-            <span>علمی تخیلی  </span>
+            <span>امتیاز  {props.todayFilm.vote_average.toFixed(1)}   . </span>
+           
+           {selectedGenres.map(genre=>(
+            <span className='px-1'>{genre.name}</span>
+           ))}
             
         </Card.Text>
       </Card.ImgOverlay>

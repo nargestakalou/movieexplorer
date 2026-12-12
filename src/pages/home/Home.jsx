@@ -13,6 +13,7 @@ import ModalSearch from "../../components/modalSearch/ModalSearch";
 import { useNavigate } from "react-router-dom";
 import ReactPaginate from 'react-paginate';
 import api from "../../api/api";
+import genres from "../../constants/genres";
 
 function Home() {
   const [showModal, setShowModal] = useState(false);
@@ -22,7 +23,10 @@ function Home() {
   const openPageHandler=()=>navigation('/searchPage')
   const  Paginate=ReactPaginate.default || ReactPaginate
   const[popularMovies,setPopularMovies]=useState([])
+const [todayMovieShow,setTodayMovieShow]=useState({ genre_ids:[]})
 
+
+ //popular movies handler 
 useEffect(()=>{
   giveMoviesHandler(1)
 },[])
@@ -36,10 +40,42 @@ const numberPageHandler=(number)=>{
 const giveMoviesHandler= async(numberPage)=>{
 const respon =await api.get(`/movie/popular?page=${numberPage}`)
 const resultsMovie=respon.data.results
-console.log(resultsMovie);
 
 setPopularMovies(resultsMovie)
 
+}
+
+
+// today film
+
+
+useEffect(()=>{
+  numberRandomHandler()
+const timer =setInterval(numberRandomHandler,300000)
+return ()=> clearInterval(timer)
+},[])
+
+
+ const numberRandomHandler= ()=>{
+
+const numberIndexLength= 500;
+const randomNumber=Math.floor((Math.random()* numberIndexLength))
+const randomPage=Math.floor((randomNumber/20)+1)
+const randomIndex=randomNumber%20
+
+todayfilmHandler(randomPage,randomIndex)
+
+
+}
+
+const todayfilmHandler=async(randomPage,randomIndex)=>{
+  const todayFilmReq= await api.get(`/movie/popular?page=${randomPage}`)
+   const todayFilmArray =todayFilmReq.data.results;
+   
+   const todayFilm =todayFilmArray[randomIndex]
+   setTodayMovieShow(todayFilm)
+   
+  
 }
 
 
@@ -50,7 +86,7 @@ setPopularMovies(resultsMovie)
       <Container className="p-25 home-page" fluid>
         <SearchBox openPage={openPageHandler} isHomePage />
         <GenreButtons />
-        <FeaturedFilmCard />
+        <FeaturedFilmCard todayFilm={todayMovieShow} />
         <h4 className="sectionTitle mb-3">محبوب ترین ها</h4>
         <Row className="row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 gy-4  gx-3">
         

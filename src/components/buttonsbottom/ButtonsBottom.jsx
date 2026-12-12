@@ -6,23 +6,28 @@ import { SlHome } from "react-icons/sl";
 
 function ButtonsBottom() {
     const buttonItems=[
-    {
+       {
       id:1,
-      icon:<IoIosSearch size={'25'}/>,
-      title:'جستجو'
-
+      icon:<SlHome size={'25'}/>,
+      title:'خانه',
+      link:'/'
     },
+    
         {
       id:2,
       icon:<MdOutlineFavoriteBorder size={'25'}/>,
-      title:'من'
+      title:'من',
+      link:'/mylist'
 
     },
     {
       id:3,
-      icon:<SlHome size={'25'}/>,
-      title:'خانه'
-    }
+      icon:<IoIosSearch size={'25'}/>,
+      title:'جستجو',
+      link:'/searchPage'
+
+    },
+   
 
 
   ]

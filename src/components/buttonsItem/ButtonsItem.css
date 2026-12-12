@@ -1,4 +1,5 @@
- button{
+
+.btn-nav-bottom {
     all: unset;
     display: flex;
     flex-direction: column;
@@ -6,4 +7,8 @@
     align-items: center;
     font-size: 16px;
     padding: 12px 70px;
+}
+.btn-nav-bottom .active{
+    color: #c4b5fd;
+    border: none !important;
 }

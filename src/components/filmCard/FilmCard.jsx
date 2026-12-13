@@ -6,7 +6,7 @@ import imageLink from '../../constants/image';
 function FilmCard(props){
     return(
 
-        <Card className={props.MyList?'filmCard responsive':'filmCard'}>
+        <Card className={props.MyList?'filmCard responsive':'filmCard'} onClick={()=>props.selectHandler(props)}>
           <img src= {`${imageLink}w500/${props.poster_path}`}   alt="" className="img-top-film" />
           <div className="body-film-card">
             <p className='title-film-card'>{props.title} </p>

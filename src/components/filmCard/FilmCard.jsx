@@ -12,7 +12,7 @@ function FilmCard(props){
             <p className='title-film-card'>{props.title} </p>
             <p className='text-film-card'>
               <span > <CiStar size={'20'}/> </span>
-              <span className='px-1'>{props.vote_average.toFixed(1)}</span>
+              <span className='px-1'>{props.poster_path?props.vote_average.toFixed(1):'در حال برگذاری...'}</span>
             </p>
           </div>
 

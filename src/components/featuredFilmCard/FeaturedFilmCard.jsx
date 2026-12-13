@@ -18,7 +18,7 @@ const selectedGenres=allGenres.filter(genre=>
       <Card.ImgOverlay>
         <Card.Title>{props.todayFilm.title} </Card.Title>
         <Card.Text>
-            <span>امتیاز  {props.todayFilm.vote_average.toFixed(1)}   . </span>
+            <span>امتیاز  {props.todayFilm.backdrop_path?props.todayFilm.vote_average.toFixed(1):'در حال بارگذاری...'}    </span>
            
            {selectedGenres.map(genre=>(
             <span className='px-1'>{genre.name}</span>

@@ -3,13 +3,17 @@ import GenreItems from "../GenreItems/GenreItems";
 import "./FilmDetails.css";
 import { IoMdTime } from "react-icons/io";
 import { MdOutlineFavoriteBorder } from "react-icons/md";
+import imageLink from "../../constants/image";
+import { useState } from "react";
+import api from "../../api/api";
+import genres from "../../constants/genres";
+function FilmDetails(props) {
+  const [runTime, setRunTime] = useState("");
+  const allGenres = genres;
+  const selectedGenres = allGenres.filter((genre) =>
+    props.selectedFilm.genre_ids.includes(genre.id),
+  );
 
-function FilmDetails() {
-  const details = [
-    { title: "اکشن" },
-    { title: "درام" },
-    { title: "امتیاز 5/1" },
-  ];
   const actions = [
     {
       id: 2,
@@ -22,32 +26,44 @@ function FilmDetails() {
       icon: <IoMdTime size={"20"} />,
     },
   ];
+
+  const reqTimeFilmHandler = async () => {
+    const response = await api.get(`/movie/${props.selectedFilm.id}`);
+    setRunTime(response.data.runtime);
+  };
+  reqTimeFilmHandler();
+
   return (
-    <div className="container-film-details">
+    <div className="container-film-details m-40">
       <div className="film-img-top">
-        <img src="" alt="" />
+        <img
+          src={`${imageLink}w1280/${props.selectedFilm.backdrop_path}`}
+          alt=""
+        />
       </div>
       <div className="film-details">
-        <img src="" alt="" className="details-right" />
+        <img
+          src={`${imageLink}w500/${props.selectedFilm.poster_path}`}
+          alt=""
+          className="details-right"
+        />
         <div className="details-left">
-          <h5 style={{ fontSize: "26px" }}>نام فیلم</h5>
+          <h5 style={{ fontSize: "26px" }}> {props.selectedFilm.title}</h5>
           <p className="details-info">
-            <span>2024</span>
-            <span>دقیقه 120</span>
+            <span>{props.selectedFilm.release_date.split("-", 1)}</span>
+            <span>دقیقه {runTime}</span>
           </p>
         </div>
         <div className="details-button">
-          {details.map((item) => (
-            <GenreItems key={item.title} {...item} isFilmPage />
+          {selectedGenres.map((item) => (
+            <GenreItems key={item.id} {...item} isFilmPage />
           ))}
+          <button>{props.selectedFilm.vote_average}</button>
         </div>
         <div className="details-text">
-          <p>
-            لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
-            استفاده از طراحان گرافیک است
-          </p>
+          <p>{props.selectedFilm.overview}</p>
         </div>
-        <div className="action-buttons">
+        <div className="action-buttons m-40">
           {actions.map((item) => (
             <ActionButtons key={item.id} {...item} />
           ))}

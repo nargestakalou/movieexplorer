@@ -25,7 +25,6 @@ function Home() {
   const[popularMovies,setPopularMovies]=useState([])
 const [todayMovieShow,setTodayMovieShow]=useState({ genre_ids:[]})
 
-
  //popular movies handler 
 useEffect(()=>{
   giveMoviesHandler(1)
@@ -77,7 +76,13 @@ const todayfilmHandler=async(randomPage,randomIndex)=>{
    
   
 }
+// film page
+const showFilmHandler=(film)=>{
+const findSelectedfilm=film
+navigation('/film',{state:findSelectedfilm})
+console.log(findSelectedfilm);
 
+}
 
 
   return (
@@ -86,13 +91,13 @@ const todayfilmHandler=async(randomPage,randomIndex)=>{
       <Container className="p-25 home-page" fluid>
         <SearchBox openPage={openPageHandler} isHomePage />
         <GenreButtons />
-        <FeaturedFilmCard todayFilm={todayMovieShow} />
+        <FeaturedFilmCard todayFilm={todayMovieShow} showHandler={showFilmHandler} />
         <h4 className="sectionTitle mb-3">محبوب ترین ها</h4>
         <Row className="row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 gy-4  gx-3">
         
           {popularMovies.map(movie=>(
             <Col key={movie.id} >
-            <FilmCard {...movie} />
+            <FilmCard {...movie} selectHandler={showFilmHandler} />
             </Col>
           ))}
 

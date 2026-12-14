@@ -118,7 +118,7 @@ function Home() {
           todayFilm={todayMovieShow}
           showHandler={showFilmHandler}
         />
-        <h4 className="sectionTitle mb-3"> {titleFilms} </h4>
+        <h3 className="sectionTitle "> {titleFilms} </h3>
         <Row className="row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 gy-4  gx-3">
           {popularMovies.map((movie) => (
             <Col key={movie.id}>

@@ -3,7 +3,7 @@ import GenreItems from '../GenreItems/GenreItems'
 
 
 
-function GenreButtons(){
+function GenreButtons(props){
     const itemsGenre=[
         {
             id:1,
@@ -23,11 +23,15 @@ function GenreButtons(){
         },
 
     ]
+
+
+
+
     return(
         <div className="containerBtnGenre">
             {
                 itemsGenre.map(item=>(
-                    <GenreItems key={item.id} {...item} />
+                    <GenreItems key={item.id} {...item} genreHandler={props.genreHandler} activeGenre={props.activeGenre} />
                 ))
             }
 

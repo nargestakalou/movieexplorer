@@ -10,3 +10,6 @@ button{
 .font{
     font-size: 12px;
 }
+.activeGenre{
+    background-color: #7c5ce0 ;
+}

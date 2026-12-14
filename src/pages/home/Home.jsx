@@ -24,7 +24,8 @@ function Home() {
   const  Paginate=ReactPaginate.default || ReactPaginate
   const[popularMovies,setPopularMovies]=useState([])
 const [todayMovieShow,setTodayMovieShow]=useState({ genre_ids:[]})
-
+const [titleFilms,setTitleFilms]=useState(' محبوب ترین ها')
+const[activeBtnGenre,setactiveBtnGenre]=useState('همه')
  //popular movies handler 
 useEffect(()=>{
   giveMoviesHandler(1)
@@ -85,14 +86,33 @@ navigation('/film',{state:findSelectedfilm})
 }
 
 
+//genreHandler
+const genreHandler= async(genreName)=>{
+if (genreName==='همه') {
+const respons =await api.get(`/movie/popular?page=1`)
+setPopularMovies(respons.data.results)
+setactiveBtnGenre('همه')
+setTitleFilms("محبوب ترین ها")
+ }
+ else{
+  const allGenres=genres
+  const findGenreIds=allGenres.find(genre=>genre.name===genreName)
+const respons=await api.get(`/discover/movie?with_genres=${findGenreIds.id}&page=1`)
+setPopularMovies(respons.data.results)
+setTitleFilms(genreName)
+setactiveBtnGenre(genreName)
+}
+}
+
+
   return (
     <>
       <HomeNavbar openHandler={openHandler} />
       <Container className="p-25 home-page" fluid>
         <SearchBox openPage={openPageHandler} isHomePage />
-        <GenreButtons />
+        <GenreButtons genreHandler={genreHandler} activeGenre={activeBtnGenre} />
         <FeaturedFilmCard todayFilm={todayMovieShow} showHandler={showFilmHandler} />
-        <h4 className="sectionTitle mb-3">محبوب ترین ها</h4>
+        <h4 className="sectionTitle mb-3"> {titleFilms} </h4>
         <Row className="row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 gy-4  gx-3">
         
           {popularMovies.map(movie=>(

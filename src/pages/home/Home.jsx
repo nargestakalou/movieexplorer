@@ -78,9 +78,9 @@ const todayfilmHandler=async(randomPage,randomIndex)=>{
 }
 // film page
 const showFilmHandler=(film)=>{
+  
 const findSelectedfilm=film
 navigation('/film',{state:findSelectedfilm})
-console.log(findSelectedfilm);
 
 }
 
@@ -97,7 +97,7 @@ console.log(findSelectedfilm);
         
           {popularMovies.map(movie=>(
             <Col key={movie.id} >
-            <FilmCard {...movie} selectHandler={showFilmHandler} />
+            <FilmCard filmInfo={{...movie}} selectHandler={showFilmHandler} />
             </Col>
           ))}
 

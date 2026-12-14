@@ -6,13 +6,13 @@ import imageLink from '../../constants/image';
 function FilmCard(props){
     return(
 
-        <Card className={props.MyList?'filmCard responsive':'filmCard'} onClick={()=>props.selectHandler(props)}>
-          <img src= {`${imageLink}w500/${props.poster_path}`}   alt="" className="img-top-film" />
+        <Card className={props.MyList?'filmCard responsive':'filmCard'} onClick={()=>props.selectHandler(props.filmInfo)}>
+          <img src= {`${imageLink}w500/${props.filmInfo.poster_path}`}   alt="" className="img-top-film" />
           <div className="body-film-card">
-            <p className='title-film-card'>{props.title} </p>
+            <p className='title-film-card'>{props.filmInfo.title} </p>
             <p className='text-film-card'>
               <span > <CiStar size={'20'}/> </span>
-              <span className='px-1'>{props.poster_path?props.vote_average.toFixed(1):'در حال برگذاری...'}</span>
+              <span className='px-1'>{props.filmInfo.poster_path?props.filmInfo.vote_average.toFixed(1):'در حال برگذاری...'}</span>
             </p>
           </div>
 

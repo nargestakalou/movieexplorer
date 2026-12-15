@@ -8,7 +8,6 @@ import { useLocation } from "react-router-dom";
 
 function FilmPage() {
   const location=useLocation()
-  console.log(location.state);
   
   return (
     <>

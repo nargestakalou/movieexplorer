@@ -1,8 +1,6 @@
 import './GenreItems.css'
 
 function GenreItems(props){
-    console.log(props.name);
-    console.log(props.activeGenre);
     
     
     return(

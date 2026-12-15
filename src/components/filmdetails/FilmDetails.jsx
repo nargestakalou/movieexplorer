@@ -32,6 +32,11 @@ function FilmDetails(props) {
       icon: <IoMdTime size={"20"} />,
     },
   ];
+  const toastHandler=(content)=>{
+    setShowToast(true)
+    setContentToast(content)
+    setTimeout(()=>setShowToast(false),5000)
+  }
   const actionsHandler=(activName)=>{
     if (activName==='بعدا') {
       const selectFilmId=props.selectedFilm.id
@@ -43,14 +48,10 @@ function FilmDetails(props) {
       setLaterList(allLaterList)
       
       localStorage.setItem('laterList',JSON.stringify(allLaterList))
-      setShowToast(true)
-      setContentToast('به لیست تماشای شما اضافه شد.')
-      setTimeout(()=>setShowToast(false),5000)
+      toastHandler('به لیست تماشای شما اضافه شد.')
      }
      else{
-      setShowToast(true)
-      setContentToast('قبلا به لیست اضافه شده است')
-      setTimeout(()=>setShowToast(false),5000)
+      toastHandler('قبلا به لیست اضافه شده است')
      }
     }
 if (activName==='علاقه مندی ها') {
@@ -61,14 +62,10 @@ if (activName==='علاقه مندی ها') {
           const allFavList=[...favList,favFilm]
           setFavList(allFavList)
           localStorage.setItem('favList',JSON.stringify(allFavList))
-          setShowToast(true)
-          setContentToast('به لیست علاقه مندیها اضافه شد')
-          setTimeout(()=>setShowToast(false),5000)
+          toastHandler('به لیست علاقه مندیها اضافه شد')
         }
         else{
-          setShowToast(true)
-      setContentToast('قبلا به لیست اضافه شده است')
-      setTimeout(()=>setShowToast(false),5000)
+      toastHandler('قبلا به لیست اضافه شده است')
         }
 
 }

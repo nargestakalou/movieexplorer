@@ -8,9 +8,11 @@ import { useState } from "react";
 import api from "../../api/api";
 import genres from "../../constants/genres";
 import Toast from "../toast/Toast";
+import { all } from "axios";
 function FilmDetails(props) {
   const [runTime, setRunTime] = useState("");
   const [laterList,setLaterList]=useState(localStorage.getItem('laterList')?JSON.parse(localStorage.getItem('laterList')):[])
+  const[favList,setFavList]=useState(localStorage.getItem("favList")?JSON.parse(localStorage.getItem('favList')):[])
   const [showToast,setShowToast]=useState(false)
   const[contentToast,setContentToast]=useState('')
   const allGenres = genres;
@@ -51,7 +53,25 @@ function FilmDetails(props) {
       setTimeout(()=>setShowToast(false),5000)
      }
     }
+if (activName==='علاقه مندی ها') {
+        const selectFilmId=props.selectedFilm.id
+        const checkId=favList.find(film=>film.id===selectFilmId)
+        if(checkId===undefined){
+          const favFilm={...props.selectedFilm,favoriteFilm:true}
+          const allFavList=[...favList,favFilm]
+          setFavList(allFavList)
+          localStorage.setItem('favList',JSON.stringify(allFavList))
+          setShowToast(true)
+          setContentToast('به لیست علاقه مندیها اضافه شد')
+          setTimeout(()=>setShowToast(false),5000)
+        }
+        else{
+          setShowToast(true)
+      setContentToast('قبلا به لیست اضافه شده است')
+      setTimeout(()=>setShowToast(false),5000)
+        }
 
+}
   }
 
   const reqTimeFilmHandler = async () => {

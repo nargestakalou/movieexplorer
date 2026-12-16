@@ -2,12 +2,12 @@ import './ListTabs.css'
 import Button from 'react-bootstrap/Button';
 import ButtonGroup from 'react-bootstrap/ButtonGroup';
 
-function ListTabs(){
+function ListTabs(props){
     return(
         <>
         <ButtonGroup className='list-buttons' >
-        <Button>علافه مندی ها</Button>
-        <Button>تماشای بعدا</Button>
+        <Button className={props.activeTab==='favorite' ?'active':''}>علاقه مندی ها</Button>
+        <Button className={props.activeTab==='watchLater' ?'active':''}>تماشای بعدا</Button>
       </ButtonGroup>
         
         </>

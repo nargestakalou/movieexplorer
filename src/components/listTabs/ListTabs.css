@@ -3,8 +3,12 @@
     all: unset;
 }
 
-
-
+.list-buttons .btn-primary {
+    --bs-btn-active-bg: #7c5ce0;
+    --bs-btn-hover-bg: #7c5ce0;
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-focus-shadow-rgb: 124, 92, 224;
+}
 .list-buttons{
     margin-top: 20px;
     margin-right: 0;
@@ -24,4 +28,11 @@
 .list-buttons button:hover{
     border-radius: 20px;
     background-color:#7c5ce0 ;
+}
+.list-buttons .active{
+        border-radius: 20px;
+    background-color:#7c5ce0 ;
+        color:#cfc8ea !important;
+
+
 }

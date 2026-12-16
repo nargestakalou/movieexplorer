@@ -32,6 +32,11 @@
     transform: none;
     color: #f1eefc;
 }
+.navbar-nav .inactive{
+    border-bottom: none !important;
+    transform: none !important;
+    color: #b9b2d6 !important;
+}
 .bg-search{
     background-color: #1e1a2e;
     color: #b9b2d6;

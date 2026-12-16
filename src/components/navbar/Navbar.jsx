@@ -4,12 +4,16 @@ import Form from 'react-bootstrap/Form';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import { MdOutlineLocalMovies } from "react-icons/md";
-import {  NavLink } from 'react-router-dom';
+import {  NavLink, useLocation } from 'react-router-dom';
 import { IoIosSearch } from "react-icons/io";
 import { GoBell } from "react-icons/go";
+import { useState } from 'react';
 
 
 function HomeNavbar(props){
+const location =useLocation()
+const activeTab=location.state?.activeTab
+
     return(
         <>
          <Navbar expand="md" className='bg-nav text-nav' style={{direction:'rtl',paddingBottom:'10px'}}>
@@ -28,8 +32,8 @@ function HomeNavbar(props){
             
 
            <NavLink to={'/'} >خانه</NavLink>
-           <NavLink to={'/favoriteFilms'} >علاقه مندی ها</NavLink>
-           <NavLink to={'/watchList'}>تماشای بعدا</NavLink>
+           <NavLink state={{activeTab:'favorite'}} className={activeTab==='favorite'?'active':'inactive'} to={'/mylist'}  >علاقه مندی ها</NavLink>
+           <NavLink state={{activeTab:'watchLater'}} className={activeTab==='watchLater'?'active':'inactive'} to={'/mylist'} >تماشای بعدا</NavLink>
           </Nav>
           <Form className="d-flex bg-search position showNav" onClick={props.openHandler}>
             <IoIosSearch size={'30'}  className='icon-search'/>

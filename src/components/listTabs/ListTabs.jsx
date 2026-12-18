@@ -6,8 +6,8 @@ function ListTabs(props){
     return(
         <>
         <ButtonGroup className='list-buttons' >
-        <Button className={props.activeTab==='favorite' ?'active':''}>علاقه مندی ها</Button>
-        <Button className={props.activeTab==='watchLater' ?'active':''}>تماشای بعدا</Button>
+        <Button onClick={()=>props.onChange('favorite')}  className={props.activeTab==='favorite' ?'active':''}>علاقه مندی ها</Button>
+        <Button onClick={()=>props.onChange('watchLater')} className={props.activeTab==='watchLater' ?'active':''}>تماشای بعدا</Button>
       </ButtonGroup>
         
         </>

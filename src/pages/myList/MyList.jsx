@@ -13,17 +13,28 @@ import { useEffect, useState } from "react";
 function MyList() {
   const location=useLocation()
   const activeTab=location.state?.activeTab
-  const [filmsList,setFilmsList]=useState([])
+  const[activeBtn,setActiveBtn]=useState(activeTab)
   const [favoriteFilms,setFavoriteFilms]=useState(localStorage.getItem('favList')?JSON.parse(localStorage.getItem('favList')):[])
 const [laterWatchFilms,setLaterWatchFilms]=useState(localStorage.getItem('laterList')?JSON.parse(localStorage.getItem('laterList')):[])
 
+const changeActionHamdler=(actionBtn)=>{
+  if(actionBtn==='favorite'){
+    setActiveBtn('favorite')
+    
+  }
+  else setActiveBtn(actionBtn)
+}
+
+useEffect(() => {
+  setActiveBtn(activeTab)
+}, [location.state?.activeTab])
 
 
   return (
     <>
-      <Navbar />
+      <Navbar activeTab={activeBtn} />
       <Container className="p-25" fluid>
-        <ListTabs activeTab={activeTab} />
+        <ListTabs activeTab={activeBtn} onChange={changeActionHamdler} />
         <Row>
           <Col>
                   <FilmListItem/>
@@ -31,7 +42,7 @@ const [laterWatchFilms,setLaterWatchFilms]=useState(localStorage.getItem('laterL
           </Col>
         </Row>
         <Row className="row-cols-md-3 row-cols-lg-4 row-cols- py-4 g-3">
-          {activeTab==='favorite'?
+          {activeBtn==='favorite'?
           favoriteFilms.map(film=>
           (
             <Col key={film.id}>

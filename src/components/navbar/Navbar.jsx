@@ -12,7 +12,7 @@ import { useState } from 'react';
 
 function HomeNavbar(props){
 const location =useLocation()
-const activeTab=location.state?.activeTab
+const activeTab=props.activeTab?props.activeTab:location.state?.activeTab
 
     return(
         <>

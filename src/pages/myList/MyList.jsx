@@ -48,7 +48,7 @@ useEffect(() => {
 
           </Col>
         </Row>
-        <Row className="row-cols-md-3 row-cols-lg-4 row-cols- py-4 g-3">
+        <Row className="row-cols-md-3 row-cols-lg-4 row-cols-sm-2 row-cols-1 py-4 g-3">
           {activeBtn==='favorite'?
           favoriteFilms.map(film=>
           (

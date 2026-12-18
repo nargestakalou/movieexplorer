@@ -7,7 +7,7 @@ import FilmCard from "../../components/filmCard/FilmCard";
 import Row from "react-bootstrap/esm/Row";
 import Col from "react-bootstrap/esm/Col";
 import ListTabs from "../../components/listTabs/ListTabs";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 function MyList() {
@@ -16,7 +16,7 @@ function MyList() {
   const[activeBtn,setActiveBtn]=useState(activeTab)
   const [favoriteFilms,setFavoriteFilms]=useState(localStorage.getItem('favList')?JSON.parse(localStorage.getItem('favList')):[])
 const [laterWatchFilms,setLaterWatchFilms]=useState(localStorage.getItem('laterList')?JSON.parse(localStorage.getItem('laterList')):[])
-
+const navigation=useNavigate()
 const changeActionHamdler=(actionBtn)=>{
   if(actionBtn==='favorite'){
     setActiveBtn('favorite')
@@ -24,6 +24,13 @@ const changeActionHamdler=(actionBtn)=>{
   }
   else setActiveBtn(actionBtn)
 }
+
+
+const showFilmHandler = (film) => {
+    const findSelectedfilm = film;
+    navigation("/film", { state: findSelectedfilm });
+  };
+
 
 useEffect(() => {
   setActiveBtn(activeTab)
@@ -46,14 +53,16 @@ useEffect(() => {
           favoriteFilms.map(film=>
           (
             <Col key={film.id}>
-            <FilmCard filmInfo= {{...film}} />
+            <FilmCard filmInfo= {{...film}}
+            selectHandler={showFilmHandler} />
             </Col>
           )
           ):
          laterWatchFilms.map(film=>
          (
           <Col key={film.id}>
-          <FilmCard  filmInfo= {{...film}} />
+          <FilmCard  filmInfo= {{...film}} 
+           selectHandler={showFilmHandler} />
           </Col>
          )
          )

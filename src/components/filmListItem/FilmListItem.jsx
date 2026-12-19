@@ -19,7 +19,7 @@ function FilmListItem(props) {
         </div>
         <div className="left-details">
           <span className="color-icon">
-            <RiDeleteBin6Line size={"30"} />
+            <RiDeleteBin6Line size={"35"} />
           </span>
         </div>
       </div>

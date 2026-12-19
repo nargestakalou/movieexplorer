@@ -39,3 +39,6 @@ border-radius: 20px;
 .color-icon{
     color: #9b94b5;
 }
+.color-icon:hover{
+    color: #7c5ce0;
+}

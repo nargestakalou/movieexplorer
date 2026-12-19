@@ -6,7 +6,7 @@ function FilmListItem(props) {
   
   return (
     <>
-      <div className="container-film-list-item">
+      <div className="container-film-list-item" onClick={()=>props.selectHandler(props.filmInfo)}>
         <div className="right-details">
           <img src={`${imageLink}w500/${props.filmInfo.poster_path}`} alt="" />
           <div className="info-film">

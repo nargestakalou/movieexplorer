@@ -51,13 +51,15 @@ function MyList() {
             ? favoriteFilms.map((film) => (
                 <Col key={film.id}>
                   <FilmListItem filmInfo={{ ...film }} 
-                  
+                  selectHndler={showFilmHandler}
                   />
                 </Col>
               ))
             : laterWatchFilms.map((film) => (
                 <Col key={film.id}>
-                  <FilmListItem filmInfo={{ ...film }} />
+                  <FilmListItem filmInfo={{ ...film }}
+                  selectHandler={showFilmHandler}
+                  />
                 </Col>
               ))}
         </Row>

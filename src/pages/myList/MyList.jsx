@@ -13,7 +13,7 @@ import { useEffect, useState } from "react";
 function MyList() {
   const location = useLocation();
   const activeTab = location.state?.activeTab;
-  const [activeBtn, setActiveBtn] = useState(activeTab);
+  const [activeBtn, setActiveBtn] = useState(activeTab?activeTab:'favorite');
   const [favoriteFilms, setFavoriteFilms] = useState(
     localStorage.getItem("favList")
       ? JSON.parse(localStorage.getItem("favList"))
@@ -37,7 +37,10 @@ function MyList() {
   };
 
   useEffect(() => {
+    if(activeTab){
+      
     setActiveBtn(activeTab);
+    }
   }, [location.state?.activeTab]);
 
   return (

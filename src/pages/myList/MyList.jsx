@@ -97,7 +97,7 @@ setLaterWatchFilms(newLaterWatch)
             ? favoriteFilms.map((film) => (
                 <Col key={film.id}>
                   <FilmListItem filmInfo={{ ...film }} 
-                  selectHndler={showFilmHandler}
+                  selectHandler={showFilmHandler}
                   removeHandler={removeItemHandler}
                   />
                 </Col>

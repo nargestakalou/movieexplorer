@@ -43,9 +43,10 @@ const removeItemHandler=(filmId)=>{
       title:'Are you sure?',
       icon:'warning',
       showCancelButton:true,
-      confirmButtonColor:'#2c2640',
-      cancelButtonColor:'#7c5ce0',
-      confirmButtonText:'Yes, delete it.'
+      confirmButtonColor:'#7c5ce0',
+      cancelButtonColor:'#2c2640',
+      confirmButtonText:'Yes, delete it',
+      background:'#212529'
 
     }).then((result)=>{
       if(result.isConfirmed){
@@ -61,9 +62,10 @@ const removeItemHandler=(filmId)=>{
       title:'Are you sure?',
       icon:'warning',
       showCancelButton:true,
-      confirmButtonColor:'#2c2640',
-      cancelButtonColor:'#7c5ce0',
-      confirmButtonText:'Yes, delete it.'
+      confirmButtonColor:'#7c5ce0',
+      cancelButtonColor:'#2c2640',
+      confirmButtonText:'Yes, delete it',
+      background:'#212529',
 
     }).then((result=>{
       if(result.isConfirmed){

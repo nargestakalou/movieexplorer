@@ -6,8 +6,8 @@ function FilmListItem(props) {
   
   return (
     <>
-      <div className="container-film-list-item" onClick={()=>props.selectHandler(props.filmInfo)}>
-        <div className="right-details">
+      <div className="container-film-list-item" >
+        <div className="right-details" onClick={()=>props.selectHandler(props.filmInfo)}>
           <img src={`${imageLink}w500/${props.filmInfo.poster_path}`} alt="" />
           <div className="info-film">
             <span className="color-name"> {props.filmInfo.title}</span>
@@ -17,7 +17,7 @@ function FilmListItem(props) {
             </p>
           </div>
         </div>
-        <div className="left-details">
+        <div className="left-details" onClick={()=>props.removeHandler(props.filmInfo.id)}>
           <span className="color-icon">
             <RiDeleteBin6Line size={"35"} />
           </span>

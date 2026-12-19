@@ -9,7 +9,7 @@ import Col from "react-bootstrap/esm/Col";
 import ListTabs from "../../components/listTabs/ListTabs";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-
+import Swal from 'sweetalert2'
 function MyList() {
   const location = useLocation();
   const activeTab = location.state?.activeTab;
@@ -36,6 +36,47 @@ function MyList() {
     navigation("/film", { state: findSelectedfilm });
   };
 
+
+const removeItemHandler=(filmId)=>{
+  if (activeBtn==='favorite') {
+    Swal.fire({
+      title:'Are you sure?',
+      icon:'warning',
+      showCancelButton:true,
+      confirmButtonColor:'#2c2640',
+      cancelButtonColor:'#7c5ce0',
+      confirmButtonText:'Yes, delete it.'
+
+    }).then((result)=>{
+      if(result.isConfirmed){
+   const newFavotiteList=[...favoriteFilms].filter(film=>film.id!==filmId)
+   localStorage.setItem('favList',JSON.stringify(newFavotiteList))
+   setFavoriteFilms(newFavotiteList)
+
+      }
+    })
+  }
+  else{
+     Swal.fire({
+      title:'Are you sure?',
+      icon:'warning',
+      showCancelButton:true,
+      confirmButtonColor:'#2c2640',
+      cancelButtonColor:'#7c5ce0',
+      confirmButtonText:'Yes, delete it.'
+
+    }).then((result=>{
+      if(result.isConfirmed){
+        const newLaterWatch=[...laterWatchFilms].filter(film=>film.id!==filmId)
+        localStorage.setItem('laterList',JSON.stringify(newLaterWatch))
+setLaterWatchFilms(newLaterWatch)
+      }
+    }))
+  }
+
+}
+
+
   useEffect(() => {
     if(activeTab){
       
@@ -55,6 +96,7 @@ function MyList() {
                 <Col key={film.id}>
                   <FilmListItem filmInfo={{ ...film }} 
                   selectHndler={showFilmHandler}
+                  removeHandler={removeItemHandler}
                   />
                 </Col>
               ))
@@ -62,6 +104,7 @@ function MyList() {
                 <Col key={film.id}>
                   <FilmListItem filmInfo={{ ...film }}
                   selectHandler={showFilmHandler}
+                  removeHandler={removeItemHandler}
                   />
                 </Col>
               ))}

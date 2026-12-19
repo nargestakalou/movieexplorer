@@ -21,7 +21,7 @@ function ModalSearch(props) {
       <Container fluid className="p-25">
         <div className="search-nav">
           <SearchBox searchValue={searchValue} closeHandler={searchHandler} />
-          <button onClick={props.closeModal} >لغو</button>
+          <button onClick={props.colseModal} >لغو</button>
         </div>
         {closeRecent === false ? <ReacentSearches /> : undefined}
       <Row className="row-cols-lg-2 row-cols-xl-3">

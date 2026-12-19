@@ -16,10 +16,7 @@ import api from "../../api/api";
 import genres from "../../constants/genres";
 
 function Home() {
-  const [showModal, setShowModal] = useState(false);
   const navigation = useNavigate();
-  const openHandler = () => setShowModal(true);
-  const closeHandler = () => setShowModal(false);
   const openPageHandler = () => navigation("/searchPage");
   const Paginate = ReactPaginate.default || ReactPaginate;
   const [popularMovies, setPopularMovies] = useState([]);
@@ -107,7 +104,7 @@ function Home() {
 
   return (
     <>
-      <HomeNavbar openHandler={openHandler} />
+      <HomeNavbar  />
       <Container className="p-25 home-page" fluid>
         <SearchBox openPage={openPageHandler} isHomePage />
         <GenreButtons
@@ -129,7 +126,6 @@ function Home() {
             </Col>
           ))}
         </Row>
-        <ModalSearch showModal={showModal} closeModal={closeHandler} />
 
         <Paginate
           nextLabel="next >"

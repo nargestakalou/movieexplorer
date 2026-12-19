@@ -8,9 +8,15 @@ import {  NavLink, useLocation } from 'react-router-dom';
 import { IoIosSearch } from "react-icons/io";
 import { GoBell } from "react-icons/go";
 import { useState } from 'react';
+import ModalSearch from '../modalSearch/ModalSearch';
 
 
 function HomeNavbar(props){
+
+const[showModal,setShowModal]=useState(false)
+  const openHandler = () => setShowModal(true);
+  const closeHandler = () => setShowModal(false);
+
 const location =useLocation()
 const activeTab=props.activeTab?props.activeTab:location.state?.activeTab
 
@@ -35,7 +41,7 @@ const activeTab=props.activeTab?props.activeTab:location.state?.activeTab
            <NavLink state={{activeTab:'favorite'}} className={activeTab==='favorite'?'active':'inactive'} to={'/mylist'}  >علاقه مندی ها</NavLink>
            <NavLink state={{activeTab:'watchLater'}} className={activeTab==='watchLater'?'active':'inactive'} to={'/mylist'} >تماشای بعدا</NavLink>
           </Nav>
-          <Form className="d-flex bg-search position showNav" onClick={props.openHandler}>
+          <Form className="d-flex bg-search position showNav" onClick={openHandler}>
             <IoIosSearch size={'30'}  className='icon-search'/>
             <Form.Control
               type="search"
@@ -46,6 +52,7 @@ const activeTab=props.activeTab?props.activeTab:location.state?.activeTab
 
           </Form>
       </Container>
+      <ModalSearch showModal={showModal}  colseModal={closeHandler} />
     </Navbar>
         
         </>

@@ -14,7 +14,8 @@ function SearchBox(props) {
         type="search"
         placeholder="جستجوی فیلم یا سریال"
         value={props.searchValue}
-        onChange={props.closeHandler}
+        onChange={props.searchHandler}
+        onBlur={props.historyHandler}
       />
      </div> 
      

@@ -5,47 +5,83 @@ import "./ModalSearch.css";
 import Modal from "react-bootstrap/esm/Modal";
 import {Container,Row,Col} from "react-bootstrap/esm";
 import SearchResults from "../searchResults/SearchResults";
-
+import api from '../../api/api'
 function ModalSearch(props) {
   const [searchValue, setSearchValue] = useState("");
   const [closeRecent, setCloseRecent] = useState(false);
   const[historySearch,setHistorySearch]=useState(localStorage.getItem('history')?JSON.parse(localStorage.getItem('history')):[])
+  const [searchResultFilms,setSearchResultFilms]=useState([])
   const searchHandler = (e) => {
-    setSearchValue(e.target.value);
-    if (e.target.value === "") {
+    if (e.target.value.trim() === "") {
       setCloseRecent(false);
-    } else setCloseRecent(true);
+      
+    } else {
+      setCloseRecent(true)
+      const searchValueType=e.target.value.trim()
+      setSearchValue(searchValueType)
+      searchReq(searchValueType)
+
+    };
   };
 
+const searchReq=async(searchValue)=>{
+  const response =await api.get(`/search/movie?query=${encodeURIComponent(searchValue)}`)
+const resultSearchFilms=response.data.results  
+setSearchResultFilms(resultSearchFilms)
+
+}
+
+
   const historyHandler=(e)=>{
-    const historieSearch=[
+    if(e.target.value!==''){
+      const historieSearch=[
       ...historySearch,
       {id:crypto.randomUUID(),
-        title:e.target.value
+        title:e.target.value.trim()
 
       }
 
     ]
-    localStorage.setItem('history',JSON.stringify(historieSearch))
+     localStorage.setItem('history',JSON.stringify(historieSearch))
     setHistorySearch(historieSearch)
+    }
+   
   }
+const closeModalHandler=()=>{
+  props.colseModal()
+  setSearchResultFilms([])
+  setSearchValue('')
+  setCloseRecent(false)
+}
+
+
   return (
     <Modal show={props.showModal} className="search-modal">
       <Container fluid className="p-25">
         <div className="search-nav">
           <SearchBox searchValue={searchValue} searchHandler={searchHandler} historyHandler={historyHandler} />
-          <button onClick={props.colseModal} >لغو</button>
+          <button onClick={closeModalHandler} >لغو</button>
         </div>
         {closeRecent === false ?<ReacentSearches result={historySearch} />: undefined}
       <Row className="row-cols-lg-2 row-cols-xl-3">
-        <Col>
+        {/* <Col>
         <SearchResults/>
         </Col>
         <Col>
         <SearchResults/>
         </Col><Col>
         <SearchResults/>
-        </Col>
+        </Col> */}
+        {
+          searchResultFilms.length>=1?searchResultFilms.map(film=>(
+            <Col key={film.id}>
+            <SearchResults {...film} />
+            </Col>
+          )):<p>نتیجه ای یافت نشد.</p>
+        }
+
+
+
       </Row>
       </Container>
     </Modal>

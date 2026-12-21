@@ -1,16 +1,17 @@
+import imageLink from "../../constants/image";
 import "./SearchResults.css";
 import { GrNext } from "react-icons/gr";
 
-function SearchResults() {
+function SearchResults(props) {
   return (
     <div className="container-search-results">
       <div className="right-film-info">
-        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Siebenpunkt-Marienk%C3%A4fer_%28Coccinella_septempunctata%29_auf_Bl%C3%BCte_im_FFH-Gebiet_%22Viernheimer_Waldheide_und_angrenzende_Fl%C3%A4chen%22.jpg/1920px-Siebenpunkt-Marienk%C3%A4fer_%28Coccinella_septempunctata%29_auf_Bl%C3%BCte_im_FFH-Gebiet_%22Viernheimer_Waldheide_und_angrenzende_Fl%C3%A4chen%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20220514113924" alt="" />
+        <img src={`${imageLink}w500/${props.poster_path}`} alt="" />
         <div className="content-film">
-          <span className="name-film-font">نام فیلم</span>
-          <div className="details-film">
-            <span >2020</span>
-            <span>8/1</span>
+          <span className="name-film-font"> {props.title}</span>
+          <div className="details-film py-1">
+            <span className="px-2" >{props.release_date.split('-',1)}</span>
+            <span>{props.poster_path?props.vote_average.toFixed(1):'در حال بارگذاری... '}</span>
           </div>
         </div>
       </div>

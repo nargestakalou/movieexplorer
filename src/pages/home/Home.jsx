@@ -35,8 +35,9 @@ function Home() {
   };
 
   const giveMoviesHandler = async (numberPage) => {
-    setFilmPage(numberPage);
-    if (activeBtnGenre === "همه") {
+   try {
+
+     if (activeBtnGenre === "همه") {
       const respon = await api.get(`/movie/popular?page=${numberPage + 1}`);
       const resultsMovie = respon.data.results;
       setPopularMovies(resultsMovie);
@@ -50,6 +51,12 @@ function Home() {
       );
       setPopularMovies(respons.data.results);
     }
+            setFilmPage(numberPage);
+
+   } catch (error) {
+    console.error('Something went wrong');
+    
+   }
   };
 
   // today film
@@ -70,11 +77,16 @@ function Home() {
   };
 
   const todayfilmHandler = async (randomPage, randomIndex) => {
-    const todayFilmReq = await api.get(`/movie/popular?page=${randomPage}`);
+ try {
+     const todayFilmReq = await api.get(`/movie/popular?page=${randomPage}`);
     const todayFilmArray = todayFilmReq.data.results;
 
     const todayFilm = todayFilmArray[randomIndex];
     setTodayMovieShow(todayFilm);
+ } catch (error) {
+  console.error('Something went wrong');
+  
+ }
   };
   // film page
   const showFilmHandler = (film) => {
@@ -84,7 +96,9 @@ function Home() {
 
   //genreHandler
   const genreHandler = async (genreName) => {
-    setFilmPage(0);
+          setFilmPage(0);
+
+    try {
     if (genreName === "همه") {
       const respons = await api.get(`/movie/popular?page=1`);
       setPopularMovies(respons.data.results);
@@ -99,6 +113,10 @@ function Home() {
       setPopularMovies(respons.data.results);
       setTitleFilms(genreName);
       setactiveBtnGenre(genreName);
+    }
+    } catch (error) {
+      console.error('Something went wrong');
+      
     }
   };
 

@@ -9,7 +9,7 @@ function ReacentSearches(props){
             <p>جستجوهای اخیر</p>
           {
             props.result.map(item=>(
-                <RecentItems key={item.id} {...item} />
+                <RecentItems key={item.id} onSearch={props.onSearch} {...item} />
             ))
           }
         </div>

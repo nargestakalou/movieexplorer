@@ -67,7 +67,10 @@ const closeModalHandler=()=>{
   setSearchValue('')
   setCloseRecent(false)
 }
-
+const onSearchHandler=(resentSearch)=>{
+  
+  setSearchValue(resentSearch)
+}
 
   return (
     <Modal show={props.showModal} className="search-modal">
@@ -76,16 +79,9 @@ const closeModalHandler=()=>{
           <SearchBox searchValue={searchValue} searchHandler={searchHandler} historyHandler={historyHandler} />
           <button onClick={closeModalHandler} >لغو</button>
         </div>
-        {closeRecent === false ?<ReacentSearches result={historySearch.slice(-5)} />: undefined}
+        {closeRecent === false ?<ReacentSearches result={historySearch.slice(-5)} onSearch={onSearchHandler} />: undefined}
       <Row className="row-cols-lg-2 row-cols-xl-3">
-        {/* <Col>
-        <SearchResults/>
-        </Col>
-        <Col>
-        <SearchResults/>
-        </Col><Col>
-        <SearchResults/>
-        </Col> */}
+       
         {
           searchResultFilms.length>=1?searchResultFilms.map(film=>(
             <Col key={film.id}>

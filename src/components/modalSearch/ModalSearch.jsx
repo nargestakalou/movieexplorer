@@ -6,11 +6,13 @@ import Modal from "react-bootstrap/esm/Modal";
 import {Container,Row,Col} from "react-bootstrap/esm";
 import SearchResults from "../searchResults/SearchResults";
 import api from '../../api/api'
+import { useNavigate } from "react-router-dom";
 function ModalSearch(props) {
   const [searchValue, setSearchValue] = useState("");
   const [closeRecent, setCloseRecent] = useState(false);
   const[historySearch,setHistorySearch]=useState(localStorage.getItem('history')?JSON.parse(localStorage.getItem('history')):[])
   const [searchResultFilms,setSearchResultFilms]=useState([])
+  const navigation=useNavigate()
   const searchHandler = (e) => {
     if (e.target.value.trim() === "") {
       setCloseRecent(false);
@@ -77,6 +79,14 @@ const onSearchHandler=(resentSearch)=>{
   setSearchValue(resentSearch)
 }
 
+//show film
+
+  const showFilmHandler = (film) => {
+    const findSelectedfilm = film;    
+    navigation("/film", { state: findSelectedfilm });
+  };
+
+
   return (
     <Modal show={props.showModal} className="search-modal">
       <Container fluid className="p-25">
@@ -90,7 +100,9 @@ const onSearchHandler=(resentSearch)=>{
         {
           searchResultFilms.length>=1?searchResultFilms.map(film=>(
             <Col key={film.id}>
-            <SearchResults {...film} />
+            <SearchResults filmInfo={{...film}} 
+            selectHandler={showFilmHandler}
+            />
             </Col>
           )):<p>نتیجه ای یافت نشد.</p>
         }

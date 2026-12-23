@@ -8,7 +8,7 @@ import SearchResults from "../../components/searchResults/SearchResults";
 import api from '../../api/api'
 
 function SearchPage() {
-  const navigate = useNavigate();
+  const navigation = useNavigate();
    const [searchValue, setSearchValue] = useState("");
   const [closeRecent, setCloseRecent] = useState(false);
   const[historySearch,setHistorySearch]=useState(localStorage.getItem('history')?JSON.parse(localStorage.getItem('history')):[])

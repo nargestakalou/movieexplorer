@@ -72,8 +72,13 @@ if (activName==='علاقه مندی ها') {
   }
 
   const reqTimeFilmHandler = async () => {
-    const response = await api.get(`/movie/${props.selectedFilm.id}`);
+    try {
+      const response = await api.get(`/movie/${props.selectedFilm.id}`);
     setRunTime(response.data.runtime);
+    } catch (error) {
+      console.error('Something went wrong');
+      
+    }
   };
   reqTimeFilmHandler();
 

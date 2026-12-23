@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ReacentSearches from "../recentSearches/RecentSearches";
 import SearchBox from "../searchBox/SearchBox";
 import "./ModalSearch.css";
@@ -14,15 +14,26 @@ function ModalSearch(props) {
   const searchHandler = (e) => {
     if (e.target.value.trim() === "") {
       setCloseRecent(false);
+      setSearchValue('')
+      setSearchResultFilms([])
       
     } else {
       setCloseRecent(true)
       const searchValueType=e.target.value.trim()
       setSearchValue(searchValueType)
-      searchReq(searchValueType)
+      // searchReq(searchValueType)
 
     };
   };
+
+
+
+useEffect(()=>{
+ if(searchValue!==''){
+   const timer=setTimeout(()=>searchReq(searchValue),500)
+  return ()=>clearTimeout(timer)
+ }
+},[searchValue])
 
 const searchReq=async(searchValue)=>{
   const response =await api.get(`/search/movie?query=${encodeURIComponent(searchValue)}`)

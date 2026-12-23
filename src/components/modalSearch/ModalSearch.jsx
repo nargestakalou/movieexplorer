@@ -36,9 +36,14 @@ useEffect(()=>{
 },[searchValue])
 
 const searchReq=async(searchValue)=>{
-  const response =await api.get(`/search/movie?query=${encodeURIComponent(searchValue)}`)
+ try {
+   const response =await api.get(`/search/movie?query=${encodeURIComponent(searchValue)}`)
 const resultSearchFilms=response.data.results  
 setSearchResultFilms(resultSearchFilms)
+  
+ } catch (error) {
+  console.error('Something went wrong');
+ }
 
 }
 

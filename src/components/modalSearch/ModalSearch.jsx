@@ -17,11 +17,11 @@ function ModalSearch(props) {
       setSearchValue('')
       setSearchResultFilms([])
       
+      
     } else {
       setCloseRecent(true)
       const searchValueType=e.target.value.trim()
       setSearchValue(searchValueType)
-      // searchReq(searchValueType)
 
     };
   };
@@ -44,8 +44,10 @@ setSearchResultFilms(resultSearchFilms)
 
 
   const historyHandler=(e)=>{
-    if(e.target.value!==''){
-      const historieSearch=[
+    const searchInput=e.target.value.trim()
+    if(searchInput!==''){
+     if(!historySearch.slice(-5).some(value=>value.title===searchInput)){
+       const historieSearch=[
       ...historySearch,
       {id:crypto.randomUUID(),
         title:e.target.value.trim()
@@ -55,6 +57,7 @@ setSearchResultFilms(resultSearchFilms)
     ]
      localStorage.setItem('history',JSON.stringify(historieSearch))
     setHistorySearch(historieSearch)
+     }
     }
    
   }
@@ -73,7 +76,7 @@ const closeModalHandler=()=>{
           <SearchBox searchValue={searchValue} searchHandler={searchHandler} historyHandler={historyHandler} />
           <button onClick={closeModalHandler} >لغو</button>
         </div>
-        {closeRecent === false ?<ReacentSearches result={historySearch} />: undefined}
+        {closeRecent === false ?<ReacentSearches result={historySearch.slice(-5)} />: undefined}
       <Row className="row-cols-lg-2 row-cols-xl-3">
         {/* <Col>
         <SearchResults/>

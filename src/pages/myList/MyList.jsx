@@ -92,7 +92,7 @@ setLaterWatchFilms(newLaterWatch)
       <Container className="p-25" fluid>
         <ListTabs activeTab={activeBtn} onChange={changeActionHamdler} />
         
-        <Row className="row-cols-md-2 row-cols-lg-2 row-cols-sm-1 row-cols-1 py-4 g-3 margin-100 ">
+        <Row className="row-cols-md-1 row-cols-lg-2 row-cols-sm-1 row-cols-1 py-4 g-3 margin-100 ">
           {activeBtn === "favorite"
             ? favoriteFilms.map((film) => (
                 <Col key={film.id}>

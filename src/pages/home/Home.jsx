@@ -68,7 +68,7 @@ function Home() {
   }, []);
 
   const numberRandomHandler = () => {
-    const numberIndexLength = 500;
+    const numberIndexLength = 10000;
     const randomNumber = Math.floor(Math.random() * numberIndexLength);
     const randomPage = Math.floor(randomNumber / 20 + 1);
     const randomIndex = randomNumber % 20;

@@ -77,6 +77,7 @@ const closeModalHandler=()=>{
 const onSearchHandler=(resentSearch)=>{
   
   setSearchValue(resentSearch)
+  setCloseRecent(true)
 }
 
 //show film

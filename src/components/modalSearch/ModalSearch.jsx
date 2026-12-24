@@ -105,7 +105,7 @@ const onSearchHandler=(resentSearch)=>{
             selectHandler={showFilmHandler}
             />
             </Col>
-          )):<p>نتیجه ای یافت نشد.</p>
+          )):<p className="title-search" >نتیجه ای یافت نشد.</p>
         }
 
 

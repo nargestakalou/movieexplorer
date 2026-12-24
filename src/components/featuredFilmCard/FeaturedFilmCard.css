@@ -10,6 +10,8 @@
   position: relative;
     width: 100%;
   aspect-ratio: 16/9;
+  background-color: transparent;
+  padding: 0;
 }
 .containerFeaturedFilm .card:hover{
     

@@ -20,7 +20,7 @@ function SearchPage() {
     setSearchResultFilms([])
     
     setTimeout(() => {
-      navigate("/");
+      navigation("/");
     }, 400);
   };
 
@@ -123,7 +123,7 @@ useEffect(()=>{
               </Col>
             ))
           ) : (
-            <p className="title-search">نتیجه ای یافت نشد.</p>
+            <p className="title-search-result">نتیجه ای یافت نشد.</p>
           )}
         </Row>
       </Container>

@@ -8,17 +8,17 @@ import { useEffect, useState } from "react";
 import api from "../../api/api";
 import genres from "../../constants/genres";
 import Toast from "../toast/Toast";
-import { all } from "axios";
 function FilmDetails(props) {
-  const [runTime, setRunTime] = useState("");
   const [laterList,setLaterList]=useState(localStorage.getItem('laterList')?JSON.parse(localStorage.getItem('laterList')):[])
   const[favList,setFavList]=useState(localStorage.getItem("favList")?JSON.parse(localStorage.getItem('favList')):[])
   const [showToast,setShowToast]=useState(false)
   const[contentToast,setContentToast]=useState('')
+  const[selectedShowFilm,setSelectedShowFilm]=useState({})
   const allGenres = genres;
   const selectedGenres = allGenres.filter((genre) =>
-    props.selectedFilm.genre_ids.includes(genre.id),
+    selectedShowFilm.genres?.some(item=>item.id===genre.id),
   );
+
 
   const actions = [
     {
@@ -39,11 +39,11 @@ function FilmDetails(props) {
   }
   const actionsHandler=(activName)=>{
     if (activName==='بعدا') {
-      const selectFilmId=props.selectedFilm.id
+      const selectFilmId=selectedShowFilm.id
       const checkId=laterList.find(film=>film.id===selectFilmId)
 
      if(checkId===undefined){
-       const laterFilm={...props.selectedFilm,watchLater:true}
+       const laterFilm={...selectedShowFilm,watchLater:true}
        const allLaterList=[...laterList,laterFilm]
       setLaterList(allLaterList)
       
@@ -55,10 +55,10 @@ function FilmDetails(props) {
      }
     }
 if (activName==='علاقه مندی ها') {
-        const selectFilmId=props.selectedFilm.id
+        const selectFilmId=selectedShowFilm.id
         const checkId=favList.find(film=>film.id===selectFilmId)
         if(checkId===undefined){
-          const favFilm={...props.selectedFilm,favoriteFilm:true}
+          const favFilm={...selectedShowFilm,favoriteFilm:true}
           const allFavList=[...favList,favFilm]
           setFavList(allFavList)
           localStorage.setItem('favList',JSON.stringify(allFavList))
@@ -75,22 +75,23 @@ if (activName==='علاقه مندی ها') {
   useEffect(()=>{
      const reqTimeFilmHandler = async () => {
     try {
-      const response = await api.get(`/movie/${props.selectedFilm.id}`);
-    setRunTime(response.data.runtime);
+      const response = await api.get(`/movie/${props.selectedFilm}`);
+    const slectedFilmData=response.data
+    setSelectedShowFilm(slectedFilmData)
     } catch (error) {
       console.error('Something went wrong');
       
     }
   };
     reqTimeFilmHandler()
-  },[props.selectedFilm.id])
+  },[props.selectedFilm])
 
   return (
     <div className="container-film-details m-40">
       
       <div className="film-img-top">
         <img
-          src={`${imageLink}w1280/${props.selectedFilm.backdrop_path}`}
+          src={`${imageLink}w1280/${selectedShowFilm.backdrop_path}`}
           alt=""
         />
         
@@ -99,17 +100,17 @@ if (activName==='علاقه مندی ها') {
       <div className="film-details">
         
         <img
-          src={`${imageLink}w500/${props.selectedFilm.poster_path}`}
+          src={`${imageLink}w500/${selectedShowFilm.poster_path}`}
           alt=""
           className="details-right"
         />
         
         <div className="details-left">
           
-          <h5 style={{ fontSize: "26px" }}> {props.selectedFilm.title}</h5>
+          <h5 style={{ fontSize: "26px" }}> {selectedShowFilm.title}</h5>
           <p className="details-info">
-            <span>{props.selectedFilm.release_date.split("-", 1)}</span>
-            <span>دقیقه {runTime}</span>
+            <span>{selectedShowFilm.release_date?selectedShowFilm.release_date.split("-", 1):'در حال دریافت ...'}</span>
+            <span>دقیقه {selectedShowFilm.runtime}</span>
           </p>
 
         </div>
@@ -118,10 +119,10 @@ if (activName==='علاقه مندی ها') {
           {selectedGenres.map((item) => (
             <GenreItems key={item.id} {...item} isFilmPage />
           ))}
-          <button>{props.selectedFilm.vote_average}</button>
+          <button>{selectedShowFilm.vote_average}</button>
         </div>
         <div className="details-text">
-          <p>{props.selectedFilm.overview}</p>
+          <p>{selectedShowFilm.overview}</p>
         </div>
         <div className="action-buttons m-40">
           

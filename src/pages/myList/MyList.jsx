@@ -33,7 +33,7 @@ function MyList() {
 
   const showFilmHandler = (film) => {
     const findSelectedfilm = film;
-    navigation("/film", { state: findSelectedfilm });
+    navigation("/film", { state: findSelectedfilm.id });
   };
 
 

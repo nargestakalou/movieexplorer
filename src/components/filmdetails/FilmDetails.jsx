@@ -4,7 +4,7 @@ import "./FilmDetails.css";
 import { IoMdTime } from "react-icons/io";
 import { MdOutlineFavoriteBorder } from "react-icons/md";
 import imageLink from "../../constants/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import api from "../../api/api";
 import genres from "../../constants/genres";
 import Toast from "../toast/Toast";
@@ -71,7 +71,9 @@ if (activName==='علاقه مندی ها') {
 }
   }
 
-  const reqTimeFilmHandler = async () => {
+ 
+  useEffect(()=>{
+     const reqTimeFilmHandler = async () => {
     try {
       const response = await api.get(`/movie/${props.selectedFilm.id}`);
     setRunTime(response.data.runtime);
@@ -80,7 +82,8 @@ if (activName==='علاقه مندی ها') {
       
     }
   };
-  reqTimeFilmHandler();
+    reqTimeFilmHandler()
+  },[props.selectedFilm.id])
 
   return (
     <div className="container-film-details m-40">

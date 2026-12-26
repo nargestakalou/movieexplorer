@@ -14,12 +14,11 @@ function FilmDetails(props) {
   const [showToast,setShowToast]=useState(false)
   const[contentToast,setContentToast]=useState('')
   const[selectedShowFilm,setSelectedShowFilm]=useState(null)
+  const[isError,setIsError]=useState(false)
   const allGenres = genres;
   const selectedGenres = allGenres.filter((genre) =>
     selectedShowFilm?.genres?.some(item=>item.id===genre.id),
   );
-
-
   const actions = [
     {
       id: 2,
@@ -73,6 +72,7 @@ if (activName==='علاقه مندی ها') {
 
  
   useEffect(()=>{
+    setIsError(false)
      const reqTimeFilmHandler = async () => {
     try {
       const response = await api.get(`/movie/${props.selectedFilm}`);
@@ -80,7 +80,7 @@ if (activName==='علاقه مندی ها') {
     setSelectedShowFilm(slectedFilmData)
     } catch (error) {
       console.error('Something went wrong');
-      
+      setIsError(true)
     }
   };
     reqTimeFilmHandler()
@@ -112,7 +112,7 @@ if (activName==='علاقه مندی ها') {
           
           <h5 style={{ fontSize: "26px" }}> {selectedShowFilm.title}</h5>
           <p className="details-info">
-            <span>{selectedShowFilm.release_date?selectedShowFilm.release_date.split("-", 1):' نا مشخص'}</span>
+            <span>{selectedShowFilm.release_date?selectedShowFilm.release_date.split("-", 1):' نامشخص'}</span>
             <span>دقیقه {selectedShowFilm.runtime}</span>
           </p>
 
@@ -139,8 +139,9 @@ if (activName==='علاقه مندی ها') {
 
 </>:
 <>
-<p>درحال بارگذاری...</p>
-</>}      
+{isError ?<p> دریافت فیلم با مشکل مواجه شد.</p>:<p>در حال بارگذاری...</p>}
+
+    </>}
     </div>
   );
 }

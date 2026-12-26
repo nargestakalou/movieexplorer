@@ -122,7 +122,7 @@ if (activName==='علاقه مندی ها') {
           {selectedGenres.map((item) => (
             <GenreItems key={item.id} {...item} isFilmPage />
           ))}
-          <button>{selectedShowFilm.vote_average}</button>
+          <button>{selectedShowFilm.vote_average?.toFixed(1)}</button>
         </div>
         <div className="details-text">
           <p>{selectedShowFilm.overview}</p>

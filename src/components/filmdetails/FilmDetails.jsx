@@ -76,8 +76,14 @@ if (activName==='علاقه مندی ها') {
      const reqTimeFilmHandler = async () => {
     try {
       const response = await api.get(`/movie/${props.selectedFilm}`);
-    const slectedFilmData=response.data
+      let slectedFilmData =response.data
+    if (!response.data.overview) {
+      const response2=await api.get(`/movie/${props.selectedFilm}`,{params:{language:'en-US'}})
+           slectedFilmData={...response.data,overview:response2.data.overview}
+
+    }
     setSelectedShowFilm(slectedFilmData)
+
     } catch (error) {
       console.error('Something went wrong');
       setIsError(true)
@@ -125,7 +131,7 @@ if (activName==='علاقه مندی ها') {
           <button>{selectedShowFilm.vote_average?.toFixed(1)}</button>
         </div>
         <div className="details-text">
-          <p>{selectedShowFilm.overview}</p>
+          <p>{selectedShowFilm.overview?selectedShowFilm.overview:'توضیحاتی برای این فیلم ثبت نشده است.'}</p>
         </div>
         <div className="action-buttons m-40">
           

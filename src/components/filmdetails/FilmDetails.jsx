@@ -13,10 +13,10 @@ function FilmDetails(props) {
   const[favList,setFavList]=useState(localStorage.getItem("favList")?JSON.parse(localStorage.getItem('favList')):[])
   const [showToast,setShowToast]=useState(false)
   const[contentToast,setContentToast]=useState('')
-  const[selectedShowFilm,setSelectedShowFilm]=useState({})
+  const[selectedShowFilm,setSelectedShowFilm]=useState(null)
   const allGenres = genres;
   const selectedGenres = allGenres.filter((genre) =>
-    selectedShowFilm.genres?.some(item=>item.id===genre.id),
+    selectedShowFilm?.genres?.some(item=>item.id===genre.id),
   );
 
 
@@ -89,6 +89,9 @@ if (activName==='علاقه مندی ها') {
   return (
     <div className="container-film-details m-40">
       
+{selectedShowFilm?
+<>
+
       <div className="film-img-top">
         <img
           src={`${imageLink}w1280/${selectedShowFilm.backdrop_path}`}
@@ -109,7 +112,7 @@ if (activName==='علاقه مندی ها') {
           
           <h5 style={{ fontSize: "26px" }}> {selectedShowFilm.title}</h5>
           <p className="details-info">
-            <span>{selectedShowFilm.release_date?selectedShowFilm.release_date.split("-", 1):'در حال دریافت ...'}</span>
+            <span>{selectedShowFilm.release_date?selectedShowFilm.release_date.split("-", 1):' نا مشخص'}</span>
             <span>دقیقه {selectedShowFilm.runtime}</span>
           </p>
 
@@ -133,7 +136,11 @@ if (activName==='علاقه مندی ها') {
 
         </div>
       </div>
-      
+
+</>:
+<>
+<p>درحال بارگذاری...</p>
+</>}      
     </div>
   );
 }

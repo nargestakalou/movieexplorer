@@ -8,7 +8,7 @@ import SearchResults from "../../components/searchResults/SearchResults";
 import useSearch from "../../hook/useSearch";
 import useHistory from "../../hook/useHistory";
 import useFilmDetails from "../../hook/useFilmDetails";
-
+import { Swirling } from "../../components/loading/Loading";
 function SearchPage() {
   const navigation = useNavigate();
   const [isClosing, setIsClosing] = useState(false);
@@ -20,6 +20,7 @@ const showFilmHandler=useFilmDetails()
     searchResultFilms,
     onSearchHandler,
     resetSearch,
+    isLoading
   } = useSearch();
 
   const { historyHandler, historySearch } = useHistory();
@@ -57,7 +58,13 @@ const showFilmHandler=useFilmDetails()
         <Row className="row-cols-md-2 row-cols-sm-1">
          {searchValue === "" ? (
             <p className="title-search-result">در انتظار جستجو</p>
-          ) : searchResultFilms.length >= 1 ? (
+          ) :
+          isLoading?
+          (
+            <Swirling width={60} height={60} />
+
+          )
+          : searchResultFilms.length >= 1 ? (
             searchResultFilms.map((film) => (
               <Col key={film.id}>
                 <SearchResults

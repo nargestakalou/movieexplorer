@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import useSearch from "../../hook/useSearch";
 import useHistory from "../../hook/useHistory";
 import useFilmDetails from "../../hook/useFilmDetails";
+import { Swirling } from "../loading/Loading";
 
 function ModalSearch(props) {
   const navigation = useNavigate();
@@ -19,6 +20,7 @@ function ModalSearch(props) {
     searchResultFilms,
     onSearchHandler,
     resetSearch,
+    isLoading
   } = useSearch();
 
   const { historyHandler, historySearch } = useHistory();
@@ -49,7 +51,13 @@ function ModalSearch(props) {
          
            {searchValue === "" ? (
             <p className="title-search-result">در انتظار جستجو</p>
-          ) : searchResultFilms.length >= 1 ? (
+          ) :
+          isLoading?
+          (
+            <Swirling width={60} height={60} />
+
+          ):
+          searchResultFilms.length >= 1 ? (
             searchResultFilms.map((film) => (
               <Col key={film.id}>
                 <SearchResults

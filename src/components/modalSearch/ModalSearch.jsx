@@ -1,11 +1,9 @@
-import { useEffect, useState } from "react";
 import ReacentSearches from "../recentSearches/RecentSearches";
 import SearchBox from "../searchBox/SearchBox";
 import "./ModalSearch.css";
 import Modal from "react-bootstrap/esm/Modal";
 import { Container, Row, Col } from "react-bootstrap/esm";
 import SearchResults from "../searchResults/SearchResults";
-import api from "../../api/api";
 import { useNavigate } from "react-router-dom";
 import useSearch from "../../hook/useSearch";
 import useHistory from "../../hook/useHistory";

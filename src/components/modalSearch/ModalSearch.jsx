@@ -11,7 +11,7 @@ import useFilmDetails from "../../hook/useFilmDetails";
 
 function ModalSearch(props) {
   const navigation = useNavigate();
-const showFilmHandler=useFilmDetails()
+  const showFilmHandler = useFilmDetails();
   const {
     searchHandler,
     closeRecent,
@@ -27,8 +27,6 @@ const showFilmHandler=useFilmDetails()
     resetSearch();
     props.colseModal();
   };
-
-
 
   return (
     <Modal show={props.showModal} className="search-modal">
@@ -48,7 +46,10 @@ const showFilmHandler=useFilmDetails()
           />
         ) : undefined}
         <Row className="row-cols-lg-2 row-cols-xl-3">
-          {searchResultFilms.length >= 1 ? (
+         
+           {searchValue === "" ? (
+            <p className="title-search-result">در انتظار جستجو</p>
+          ) : searchResultFilms.length >= 1 ? (
             searchResultFilms.map((film) => (
               <Col key={film.id}>
                 <SearchResults
@@ -59,7 +60,9 @@ const showFilmHandler=useFilmDetails()
             ))
           ) : (
             <p className="title-search-result">نتیجه ای یافت نشد.</p>
-          )}
+          )} 
+
+
         </Row>
       </Container>
     </Modal>

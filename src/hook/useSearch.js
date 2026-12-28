@@ -26,8 +26,6 @@ else{
     setSearchValue('')
     setSearchResultFilms([])
     setCloseRecent(false)
-    
-    
   };
       useEffect(()=>{
         const searchReq=async(searchValue)=>{
@@ -35,7 +33,6 @@ else{
    const response =await api.get(`/search/movie?query=${encodeURIComponent(searchValue)}`)
 const resultSearchFilms=response.data.results  
 setSearchResultFilms(resultSearchFilms)
-  
  } catch (error) {
   console.error('Something went wrong');
  }
@@ -53,13 +50,12 @@ setSearchResultFilms(resultSearchFilms)
 
 
   const onSearchHandler=(resentSearch)=>{
-  
   setSearchValue(resentSearch)
   setCloseRecent(true)
 }
 
 
-return {searchHandler,closeRecent,searchValue,searchResultFilms,onSearchHandler,resetSearch}
+return {searchHandler,closeRecent,searchValue,searchResultFilms,onSearchHandler,resetSearch,}
 
 }
 

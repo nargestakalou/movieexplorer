@@ -55,7 +55,9 @@ const showFilmHandler=useFilmDetails()
           />
         ) : undefined}
         <Row className="row-cols-md-2 row-cols-sm-1">
-          {searchResultFilms.length >= 1 ? (
+         {searchValue === "" ? (
+            <p className="title-search-result">در انتظار جستجو</p>
+          ) : searchResultFilms.length >= 1 ? (
             searchResultFilms.map((film) => (
               <Col key={film.id}>
                 <SearchResults
@@ -66,7 +68,7 @@ const showFilmHandler=useFilmDetails()
             ))
           ) : (
             <p className="title-search-result">نتیجه ای یافت نشد.</p>
-          )}
+          )} 
         </Row>
       </Container>
     </>

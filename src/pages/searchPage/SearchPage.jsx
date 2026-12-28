@@ -7,11 +7,12 @@ import { useState } from "react";
 import SearchResults from "../../components/searchResults/SearchResults";
 import useSearch from "../../hook/useSearch";
 import useHistory from "../../hook/useHistory";
+import useFilmDetails from "../../hook/useFilmDetails";
 
 function SearchPage() {
   const navigation = useNavigate();
   const [isClosing, setIsClosing] = useState(false);
-
+const showFilmHandler=useFilmDetails()
   const {
     searchHandler,
     closeRecent,
@@ -20,7 +21,7 @@ function SearchPage() {
     onSearchHandler,
     resetSearch,
   } = useSearch();
-  
+
   const { historyHandler, historySearch } = useHistory();
 
   const closeHandler = () => {
@@ -31,12 +32,7 @@ function SearchPage() {
     }, 400);
   };
 
-  //select film
 
-  const showFilmHandler = (film) => {
-    const findSelectedfilm = film;
-    navigation("/film", { state: findSelectedfilm.id });
-  };
 
   return (
     <>

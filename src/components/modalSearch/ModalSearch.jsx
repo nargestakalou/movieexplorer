@@ -7,10 +7,11 @@ import SearchResults from "../searchResults/SearchResults";
 import { useNavigate } from "react-router-dom";
 import useSearch from "../../hook/useSearch";
 import useHistory from "../../hook/useHistory";
+import useFilmDetails from "../../hook/useFilmDetails";
 
 function ModalSearch(props) {
   const navigation = useNavigate();
-
+const showFilmHandler=useFilmDetails()
   const {
     searchHandler,
     closeRecent,
@@ -27,12 +28,7 @@ function ModalSearch(props) {
     props.colseModal();
   };
 
-  //show film
 
-  const showFilmHandler = (film) => {
-    const findSelectedfilm = film;
-    navigation("/film", { state: findSelectedfilm.id });
-  };
 
   return (
     <Modal show={props.showModal} className="search-modal">

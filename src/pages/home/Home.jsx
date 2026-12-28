@@ -14,6 +14,7 @@ import { useNavigate } from "react-router-dom";
 import ReactPaginate from "react-paginate";
 import api from "../../api/api";
 import genres from "../../constants/genres";
+import useFilmDetails from "../../hook/useFilmDetails";
 
 function Home() {
   const navigation = useNavigate();
@@ -89,10 +90,7 @@ function Home() {
  }
   };
   // film page
-  const showFilmHandler = (film) => {
-    const findSelectedfilm = film;
-    navigation("/film", { state: findSelectedfilm.id });
-  };
+  const showFilmHandler=useFilmDetails()
 
   //genreHandler
   const genreHandler = async (genreName) => {

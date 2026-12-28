@@ -10,6 +10,7 @@ import ListTabs from "../../components/listTabs/ListTabs";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Swal from 'sweetalert2'
+import useFilmDetails from "../../hook/useFilmDetails";
 function MyList() {
   const location = useLocation();
   const activeTab = location.state?.activeTab;
@@ -31,11 +32,7 @@ function MyList() {
     } else setActiveBtn(actionBtn);
   };
 
-  const showFilmHandler = (film) => {
-    const findSelectedfilm = film;
-    navigation("/film", { state: findSelectedfilm.id });
-  };
-
+ const showFilmHandler=useFilmDetails()
 
 const removeItemHandler=(filmId)=>{
   if (activeBtn==='favorite') {

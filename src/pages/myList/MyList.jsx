@@ -3,7 +3,6 @@ import Navbar from "../../components/navbar/Navbar";
 import "./MyList.css";
 import ButtonsBottom from "../../components/buttonsbottom/ButtonsBottom";
 import FilmListItem from "../../components/filmListItem/FilmListItem";
-import FilmCard from "../../components/filmCard/FilmCard";
 import Row from "react-bootstrap/esm/Row";
 import Col from "react-bootstrap/esm/Col";
 import ListTabs from "../../components/listTabs/ListTabs";

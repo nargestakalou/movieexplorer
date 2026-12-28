@@ -4,14 +4,12 @@ import "./ModalSearch.css";
 import Modal from "react-bootstrap/esm/Modal";
 import { Container, Row, Col } from "react-bootstrap/esm";
 import SearchResults from "../searchResults/SearchResults";
-import { useNavigate } from "react-router-dom";
 import useSearch from "../../hook/useSearch";
 import useHistory from "../../hook/useHistory";
 import useFilmDetails from "../../hook/useFilmDetails";
 import { Swirling } from "../loading/Loading";
 
 function ModalSearch(props) {
-  const navigation = useNavigate();
   const showFilmHandler = useFilmDetails();
   const {
     searchHandler,

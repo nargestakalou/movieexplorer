@@ -9,7 +9,6 @@ import GenreButtons from "../../components/genreButtons/GenreButtons";
 import FeaturedFilmCard from "../../components/featuredFilmCard/FeaturedFilmCard";
 import FilmCard from "../../components/filmCard/FilmCard";
 import { useEffect, useState } from "react";
-import ModalSearch from "../../components/modalSearch/ModalSearch";
 import { useNavigate } from "react-router-dom";
 import ReactPaginate from "react-paginate";
 import api from "../../api/api";

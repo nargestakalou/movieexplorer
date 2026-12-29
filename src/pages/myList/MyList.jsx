@@ -6,7 +6,7 @@ import FilmListItem from "../../components/filmListItem/FilmListItem";
 import Row from "react-bootstrap/esm/Row";
 import Col from "react-bootstrap/esm/Col";
 import ListTabs from "../../components/listTabs/ListTabs";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Swal from 'sweetalert2'
 import useFilmDetails from "../../hook/useFilmDetails";
@@ -24,7 +24,6 @@ function MyList() {
       ? JSON.parse(localStorage.getItem("laterList"))
       : [],
   );
-  const navigation = useNavigate();
   const changeActionHamdler = (actionBtn) => {
     if (actionBtn === "favorite") {
       setActiveBtn("favorite");
